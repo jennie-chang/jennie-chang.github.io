@@ -1,3 +1,4 @@
+import { Signature } from "./Signature"
 import { useRef } from 'react'
 
 export function Footer(){
@@ -39,5 +40,5 @@ export function Footer(){
     }}>
     <span className="pass"><img src="/profile.png" alt="" draggable="false"/><span className="pass-copy"><strong>Jennie Chang</strong>Los Angeles, CA</span></span>
    </button>
- </div></footer>
+ </div><Signature /></footer>
 }
