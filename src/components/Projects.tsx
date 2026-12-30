@@ -7,12 +7,10 @@ export function Projects() {
       <div className="wrap">
         <div className="section-head reveal">
           <div>
-            <div className="section-tag">03 — Selected Projects</div>
             <h2 className="section-title">
               Things I&apos;ve <em>built.</em>
             </h2>
           </div>
-          <p className="section-sub" />
         </div>
 
         {projectGroups.map((group) => (
@@ -25,7 +23,6 @@ export function Projects() {
                     <img src={asset(project.image)} alt={project.alt} />
                   </div>
                   <div className="proj-card-body">
-                    <span className="project-tag">{project.tag}</span>
                     <h3 className="project-title">{project.title}</h3>
                     <p className="project-desc">{project.description}</p>
                     <a href={project.href} className="btn-link proj-btn">

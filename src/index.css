@@ -252,9 +252,6 @@
     .about-single { max-width: 100%; }
     .about-grid { grid-template-columns: 1fr !important; gap: 24px; }
     .about-quote-card { padding: 24px 20px; }
-    .about-highlight { margin-bottom: 24px; padding-bottom: 24px; }
-    .about-highlight-lead { font-size: 17px; }
-    .about-highlight-list li { font-size: 15px; }
     .about-body p { font-size: 15.5px; line-height: 1.65; }
 
     /* Hero grid: single column */
@@ -283,21 +280,6 @@
     grid-template-columns: 1.35fr 1fr;
     gap: clamp(32px, 6vw, 80px);
     align-items: center;
-  }
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--ink-mute);
-    margin-bottom: 24px;
-    letter-spacing: 0.02em;
-  }
-  .eyebrow::before {
-    content: "";
-    width: 24px; height: 1px;
-    background: var(--ink-mute);
   }
   h1.name {
     font-size: clamp(48px, 7.4vw, 96px);
@@ -442,14 +424,6 @@
     gap: 24px;
     margin-bottom: clamp(36px, 5vw, 56px);
     flex-wrap: wrap;
-  }
-  .section-tag {
-    font-size: 13px;
-    color: var(--ink-mute);
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    margin-bottom: 12px;
   }
   h2.section-title {
     font-size: clamp(32px, 4.4vw, 48px);
@@ -622,17 +596,6 @@
     box-shadow: var(--shadow-hover);
     border-color: var(--border-strong);
   }
-  .project-tag {
-    align-self: flex-start;
-    background: rgba(232,160,160,0.18);
-    color: #b86a6a;
-    border-radius: 999px;
-    padding: 5px 12px;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    margin-bottom: 22px;
-  }
   .project-title {
     font-size: 22px;
     font-weight: 600;
@@ -717,20 +680,6 @@
     max-width: 52ch;
     margin: 0 auto;
   }
-  .availability .live {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-right: 6px;
-    font-weight: 500;
-    color: var(--ink);
-  }
-  .live-dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: #4caf78;
-    box-shadow: 0 0 0 0 rgba(76,175,120,0.5);
-    animation: pulse 2.4s infinite;
-  }
   @keyframes pulse {
     0% { box-shadow: 0 0 0 0 rgba(76,175,120,0.55); }
     70% { box-shadow: 0 0 0 8px rgba(76,175,120,0); }
@@ -801,48 +750,9 @@
     gap: 12px;
   }
 
-
   /* ================== ABOUT (SINGLE COLUMN) ================== */
   .about-single {
     max-width: 72ch;
-  }
-  .about-highlight {
-    margin-bottom: 32px;
-    padding-bottom: 32px;
-    border-bottom: 1px solid var(--border);
-  }
-  .about-highlight-lead {
-    font-size: clamp(18px, 1.8vw, 21px);
-    font-weight: 600;
-    color: var(--ink);
-    letter-spacing: -0.01em;
-    line-height: 1.45;
-    margin: 0 0 18px;
-  }
-  .about-highlight-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .about-highlight-list li {
-    font-size: 16px;
-    color: var(--ink-soft);
-    padding-left: 22px;
-    position: relative;
-    line-height: 1.5;
-  }
-  .about-highlight-list li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 10px;
-    width: 10px;
-    height: 2px;
-    background: var(--accent);
-    border-radius: 1px;
   }
   .about-body p {
     font-size: 17px;
@@ -938,22 +848,6 @@
     background: var(--accent-soft);
     border: 1.5px solid var(--accent);
   }
-  .work-skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 4px;
-  }
-  .work-skills span {
-    font-size: 12px;
-    font-weight: 500;
-    background: rgba(232,160,160,0.12);
-    color: #b86a6a;
-    border: 1px solid rgba(232,160,160,0.35);
-    border-radius: 999px;
-    padding: 4px 10px;
-    letter-spacing: 0.01em;
-  }
 
   /* Sonia company links */
   .sonia-links {
@@ -1040,7 +934,6 @@
     .work-thumb-link { width: 100%; }
   }
 
-
   /* ── Larger USC link buttons ── */
   .work-link-btn--lg {
     padding: 12px 18px;
@@ -1085,7 +978,6 @@
     .work-action--media { flex-direction: row; flex-wrap: wrap; }
     .work-thumb-link--static { width: 100%; }
   }
-
 
   /* ================== PROJECTS GRID (2-col cards) ================== */
   .proj-category { margin-bottom: clamp(40px, 5vw, 60px); }

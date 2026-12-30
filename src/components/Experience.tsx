@@ -17,11 +17,6 @@ function WorkCopy({ item }: { item: WorkItem }) {
           <li key={bullet}>{bullet}</li>
         ))}
       </ul>
-      <div className="work-skills">
-        {item.skills.map((skill) => (
-          <span key={skill}>{skill}</span>
-        ))}
-      </div>
     </div>
   )
 }
@@ -84,14 +79,12 @@ export function Experience() {
       <div className="wrap">
         <div className="section-head reveal">
           <div>
-            <div className="section-tag">02 — Experience</div>
             <h2 className="section-title">
               Where I&apos;ve <em>worked.</em>
             </h2>
           </div>
           <p className="section-sub">
-            <span className="exp-highlight">4 years</span> across media, banking, and marketing, connected by one thread:
-            clear, data-informed storytelling.
+            <span className="exp-highlight">4 years</span> across media, banking, and marketing.
           </p>
         </div>
 

@@ -7,7 +7,6 @@ export function Hero() {
     <section className="hero">
       <div className="wrap hero-grid">
         <div className="hero-text">
-          <div className="eyebrow">Marketing Analytics & Growth Strategy</div>
           <h1 className="name">
             Jennie
             <br />

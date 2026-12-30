@@ -65,7 +65,7 @@ export function SiteHeader() {
               navigate(event, item.id)
             }}
           >
-            {item.mobileLabel}
+            {item.label}
           </a>
         ))}
       </div>
