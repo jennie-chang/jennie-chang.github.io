@@ -1,3 +1,4 @@
+import { Journey } from "./components/Journey"
 import { Footer } from './components/Footer'
 import { useEffect } from 'react'
 import { work, projectGroups, email, navItems } from './data'
@@ -70,6 +71,7 @@ export default function App(){
  <p>I used to ask what makes someone stop and watch. Now I study what makes them click, sign up, and come back.</p>
  <p>I’m studying marketing analytics at <b>USC Marshall</b>.</p>
  </header>
+ <Journey />
  <section id="work"><h2>Where I’ve worked</h2>
  {work.map(w=><details key={w.company}><summary><div><b>{w.company}</b><small>{w.role}</small></div><time>{w.date}</time></summary>
  <ul>{w.bullets.map(t=><li key={t}>{t}</li>)}</ul>

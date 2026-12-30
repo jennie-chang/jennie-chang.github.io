@@ -1,0 +1,18 @@
+.journey{height:calc(490px + 132vh);margin-top:24px}
+.console{position:sticky;top:10vh;text-align:center}
+.console button{cursor:pointer;color:inherit;border:none;font:inherit}
+.reel{height:326px;position:relative;overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 17% 83%,transparent)}
+.pass{position:absolute;top:29px;left:50%;width:212px;height:266px;border-radius:20px;box-shadow:inset 0 2px 2px #ffffff70,inset 0 -6px 0 #0002,0 12px 20px #39240b26;color:#fff9eb!important;font-size:14px!important;transition:transform .48s cubic-bezier(.22,.8,.24,1.1),opacity .35s;opacity:.23}
+.pass[aria-pressed=true]{opacity:1}
+.pass:before{content:'';display:block;margin:0 auto 13px;width:40px;height:8px;background:#faf8f1;border-radius:8px;box-shadow:0 -2px 0 #0005}
+.screen{position:relative;margin:auto;width:148px;height:122px;background:#272321;border:5px solid #ffefce;border-radius:15px;box-shadow:0 3px 0 #0005}
+.screen img{width:100%;height:100%;object-fit:cover;object-position:50% 19%;border-radius:10px}
+.screen i{position:absolute;bottom:-11px;right:-13px;font-style:normal;font-size:30px;background:#fff8e9;border-radius:50%;width:47px;box-shadow:0 3px 6px #0003}
+.pass strong{display:block;font-size:21px;letter-spacing:-.05em;margin-top:15px}
+.years{display:flex;justify-content:center;gap:3%}
+.years button{background:transparent;font:600 14px monospace;padding:8px;border-bottom:3px solid transparent}
+.years button[aria-pressed=true]{border-color:var(--red);color:#ae3422}
+.console p{max-width:440px;margin:16px auto 0;font-size:clamp(16px,3vw,20px);height:110px}
+@media(max-height:560px),(prefers-reduced-motion:reduce){
+.journey{height:auto}.console{position:relative;top:auto}.pass{transition:none}
+}
