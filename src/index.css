@@ -69,3 +69,5 @@ header .rider.cruising{position:fixed;top:0;left:0;cursor:default}
 header .rider.cruising .portrait{animation:none;transform:rotate(-7deg)}
 .sticker-space{height:178px;position:relative}
 #work{padding-top:16px}
+
+.sticker-space .portrait:not(.ready){visibility:hidden}

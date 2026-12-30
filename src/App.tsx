@@ -1,11 +1,11 @@
 import { Journey } from "./components/Journey"
 import { Footer } from './components/Footer'
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 import { work, projectGroups, email, navItems } from './data'
 import { navigate, pathFor } from './scroll'
 
 export default function App(){
- useEffect(()=>{
+ useLayoutEffect(()=>{
  const restore=()=>document.getElementById(location.pathname.split('/')[1]||'about')?.scrollIntoView({behavior:'instant'})
  const main=document.querySelector('main')!
  const line=main.querySelector('path')!
@@ -93,18 +93,24 @@ export default function App(){
 
    }
    last=first+exit-enter+curl.getTotalLength()-240
-   schedule()
+   cancelAnimationFrame(frame)
+   draw()
  }
  const observer=new ResizeObserver(layout)
  observer.observe(main)
- layout()
  restore()
- position=scrollY
- schedule()
+ layout()
+ const photo=sticker.querySelector('img')!
+ let active=true
+ photo.decode().then(()=>{
+   if(active) photo.parentElement?.classList.add('ready')
+ }).catch(()=>{
+   if(active && photo.naturalWidth) photo.parentElement?.classList.add('ready')
+ })
  addEventListener("scroll",schedule,{passive:true})
  addEventListener("resize",layout)
  addEventListener('popstate',restore)
- return ()=>{cancelAnimationFrame(frame);frame=0;observer.disconnect();removeEventListener("scroll",schedule);removeEventListener("resize",layout);removeEventListener('popstate',restore)}
+ return ()=>{active=false;cancelAnimationFrame(frame);frame=0;observer.disconnect();removeEventListener("scroll",schedule);removeEventListener("resize",layout);removeEventListener('popstate',restore)}
  },[])
  return <main id="about">
  <svg className="thread" aria-hidden="true"><path /></svg>
@@ -114,7 +120,7 @@ export default function App(){
  </svg>
  <nav>{navItems.map(n=><a key={n.id} href={pathFor(n.id)} onClick={e=>navigate(e,n.id)}>{n.label}</a>)}</nav>
  <header>
- <div className="sticker-space"><div className="rider"><div className="portrait"><img src="/profile.png" alt="Jennie Chang" draggable="false"/></div></div></div>
+ <div className="sticker-space"><div className="rider"><div className="portrait"><img src="/profile.png" alt="Jennie Chang" fetchPriority="high" draggable="false"/></div></div></div>
  <h1>Hi, I’m Jennie<span>.</span></h1>
  <p>I’m a former TV reporter turned marketing analyst in Los Angeles.</p>
  <p>I used to ask what makes someone stop and watch. Now I study what makes them click, sign up, and come back.</p>
