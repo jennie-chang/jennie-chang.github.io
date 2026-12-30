@@ -24,11 +24,7 @@ export default function App(){
    const pinned=cruising && !reduced.matches
    sticker.classList.toggle('cruising',pinned)
    line.style.visibility=pinned?'hidden':'visible'
-   // Release the loop into the page at the exact point where the reel unpins.
-   const released=exit>enter && position>exit && !reduced.matches
-   pin.style.visibility=pinned || released?'visible':'hidden'
-   pin.classList.toggle('released',released)
-   pin.style.setProperty('--loop',String(Math.min(1,Math.max(0,(position-enter)/65))))
+   pin.style.visibility=pinned?'visible':'hidden'
    // During the pinned reel the thread advances one pixel per pixel scrolled.
    let distance=start+(length-start)*Math.min(1,position*1.05/max)
    if(exit>enter){
@@ -72,15 +68,17 @@ export default function App(){
    anchor=top+145
    // Keep the endpoint in viewport coordinates while the badge deck is sticky.
    pin.style.setProperty("--fixed-x",(margin-x)+"px")
-   pin.style.setProperty("--page-x",-x+"px")
    pin.style.setProperty('--fixed-y',anchor+'px')
-   pin.style.setProperty('--size',String(Math.min(1,x/50)))
    enter=journey.offsetTop-anchor
    exit=journey.offsetTop+journey.offsetHeight-reel.offsetHeight-top
    if(journey.offsetHeight<=reel.offsetHeight)exit=enter
-   pin.style.setProperty("--page-y",(exit+anchor)+"px")
    const loop=(at:number)=>`C${-x*1.45} ${at-130} ${-x*.35} ${at+36} ${-x} ${at+24} S${-x*.65} ${at-76} ${-x} ${at+70}`
-   line.setAttribute('d',`M${main.clientWidth*.94} ${y} c-45 -42 -102 32 -182 0 s-10 -74 10 -25 Q195 ${y+42} 85 ${y} Q${-x} ${y-45} ${-x} ${y+105} V${journey.offsetTop+journey.offsetHeight-reel.offsetHeight+185} ${loop(document.getElementById('work')!.offsetTop+100)} ${loop(document.getElementById('projects')!.offsetTop+100)} C${-x*1.6} ${end-380} ${-x*.35} ${end-280} ${-x} ${end-145} C${-x} ${end-35} ${main.clientWidth/2} ${end-125} ${main.clientWidth/2} ${end}`)
+   // End the same loop above the sticker in both coordinate systems.
+   const curl=pin.querySelector<SVGPathElement>('.curl')!
+   curl.setAttribute('d',`M${-x} -240 ${loop(-70)}`)
+   curl.setAttribute('transform',`translate(${x} 0)`)
+   const career=exit>enter ? `V${exit+anchor-240} ${loop(exit+anchor-70)}` : ''
+   line.setAttribute('d',`M${main.clientWidth*.94} ${y} c-45 -42 -102 32 -182 0 s-10 -74 10 -25 Q195 ${y+42} 85 ${y} Q${-x} ${y-45} ${-x} ${y+105} ${career} ${loop(document.getElementById('work')!.offsetTop+100)} ${loop(document.getElementById('projects')!.offsetTop+100)} C${-x*1.6} ${end-380} ${-x*.35} ${end-280} ${-x} ${end-145} C${-x} ${end-35} ${main.clientWidth/2} ${end-125} ${main.clientWidth/2} ${end}`)
    length=line.getTotalLength()
    line.style.strokeDasharray=String(length)
    start=0
@@ -94,7 +92,7 @@ export default function App(){
      if(delta<best){best=delta;start=d}
 
    }
-   last=first+exit-enter
+   last=first+exit-enter+curl.getTotalLength()-240
    schedule()
  }
  const observer=new ResizeObserver(layout)
@@ -111,8 +109,8 @@ export default function App(){
  return <main id="about">
  <svg className="thread" aria-hidden="true"><path /></svg>
  <svg className="pinned-thread" aria-hidden="true">
-   <path d="M0 -3000 V0"/>
-   <path className="curl" d="M0 0 C0 38 35 34 32 14 C29 -5 6 19 0 0"/>
+   <path d="M0 -3000 V-240"/>
+   <path className="curl"/>
  </svg>
  <nav>{navItems.map(n=><a key={n.id} href={pathFor(n.id)} onClick={e=>navigate(e,n.id)}>{n.label}</a>)}</nav>
  <header>
