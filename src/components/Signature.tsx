@@ -31,8 +31,8 @@ export function Signature() {
           }
         }
       }
-      for(const p of trail) stamp(p.x,p.y,1-(now-p.time)/390)
-      if(active) stamp(x,y,1.25)
+      for(const p of trail) stamp(p.x,p.y,.65*(1-(now-p.time)/390))
+      if(active) stamp(x,y,.85)
       if(trail.length) frame=requestAnimationFrame(paint)
     }
     function update(){
@@ -59,12 +59,14 @@ export function Signature() {
     const observer=new ResizeObserver(resize)
     resize()
     observer.observe(link)
+    link.addEventListener('pointerenter',move)
     link.addEventListener('pointermove',move)
     link.addEventListener('pointerleave',leave)
     link.addEventListener('pointercancel',leave)
     return ()=>{
       cancelAnimationFrame(frame)
       observer.disconnect()
+      link.removeEventListener('pointerenter',move)
       link.removeEventListener('pointermove',move)
       link.removeEventListener('pointerleave',leave)
       link.removeEventListener('pointercancel',leave)
@@ -73,8 +75,8 @@ export function Signature() {
 
   return <div className="signature">
     <div className="credits">
-      <div><b>© Rectangles 2026</b>. All Rights Reserved</div>
-      <div>Site by Jennie</div>
+      <div><b>© Jennie C.</b> All Rights Reserved</div>
+      <a href="/" onClick={event=>navigate(event,'about')}>Site by Jennie</a>
     </div>
     <a href="/" aria-label="Jennie C. — Back to top" onClick={event=>navigate(event,'about')}>
       Jennie C.<canvas ref={layer} aria-hidden="true"/>
