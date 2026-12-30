@@ -78,3 +78,27 @@ header .rider.cruising .portrait{animation:none;transform:rotate(-7deg)}
 .contact-actions span{color:inherit;font-size:20px}
 .contact-actions a:is(:hover,:focus-visible){background:#24211e;color:#fff;border-color:#24211e}
 @media(max-width:520px){.contact-actions{gap:8px}.contact-actions a{flex:1;gap:7px;font-size:14px;padding:0 9px;white-space:nowrap}}
+
+@media (min-width:1180px) {
+  .work-list { position:relative }
+  .work-list summary:after { flex:0 0 16px; text-align:center }
+  .work-list details[open] summary { color:#b63725 }
+  .work-list details[open] summary:after { content:'→'; font-size:18px }
+  .work-panel {
+    position:absolute;
+    top:0;
+    left:calc(100% + 32px);
+    width:min(360px, 50vw - 364px);
+    box-sizing:border-box;
+    padding:0 0 0 18px;
+    border-left:1px solid #dedad2;
+    max-height:calc(100dvh - 104px);
+    overflow:auto;
+    scroll-margin:80px 0 20px;
+    font-size:14px;
+  }
+  .work-panel ul { margin:0; padding-left:16px }
+  .work-panel li { font-size:inherit; line-height:1.55 }
+  .work-panel li::marker { color:var(--red) }
+  .work-panel a { margin:4px 16px 8px 0; font-weight:600 }
+}

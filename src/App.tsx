@@ -122,9 +122,25 @@ export default function App(){
  </header>
  <Journey />
  <section id="work"><h2>Where I’ve worked</h2>
- {work.map(w=><details key={w.company}><summary><div><b>{w.company}</b><small>{w.role}</small></div><time>{w.date}</time></summary>
- <ul>{w.bullets.map(t=><li key={t}>{t}</li>)}</ul>
- {(w.action==='sonia'?[{label:'Website',href:'https://soniahealth.com'},{label:'Instagram',href:'https://www.instagram.com/talktosonia/'}]:w.action==='media'?[{label:w.cta,href:w.href}]:w.links).map(l=><a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>)}</details>)}</section>
+ <div className="work-list">
+ {work.map(w=><details key={w.company} name="experience"
+   onToggle={event=>{
+     const row=event.currentTarget
+     const panel=row.querySelector<HTMLElement>('.work-panel')
+     if(row.open && panel && getComputedStyle(panel).position==='absolute'){
+       panel.scrollTop=0
+       panel.scrollIntoView({block:'nearest',inline:'nearest'})
+     }
+   }}
+   onKeyDown={event=>{
+     if(event.key==='Escape' && event.currentTarget.open){
+       event.currentTarget.open=false
+       event.currentTarget.querySelector('summary')?.focus()
+     }
+   }}>
+ <summary><div><b>{w.company}</b><small>{w.role}</small></div><time>{w.date}</time></summary>
+ <div className="work-panel"><ul>{w.bullets.map(t=><li key={t}>{t}</li>)}</ul>
+ {(w.action==='sonia'?[{label:'Website',href:'https://soniahealth.com'},{label:'Instagram',href:'https://www.instagram.com/talktosonia/'}]:w.action==='media'?[{label:w.cta,href:w.href}]:w.links).map(l=><a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>)}</div></details>)}</div></section>
  <section id="projects"><h2>Selected projects</h2>{projectGroups.flatMap(g=>g.projects).map(p=><a className="project" key={p.title} href={p.href} target="_blank" rel="noreferrer"><div><b>{p.title}</b><small>{p.description}</small></div>↗</a>)}</section>
  <section id="contact"><h2>Let’s talk<span>.</span></h2><div className="contact-actions">
    <a href={'mailto:'+email}>Email me <span aria-hidden="true">↗</span></a>
