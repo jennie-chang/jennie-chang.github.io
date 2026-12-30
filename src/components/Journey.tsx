@@ -11,16 +11,6 @@ const scenes = [
 export function Journey(){
   const track=useRef<HTMLDivElement>(null)
   const [level,setLevel]=useState(0)
-  const previous=useRef(0)
-  useEffect(()=>{
-    const direction=Math.sign(level-previous.current)
-    previous.current=level
-    if(!direction || matchMedia('(prefers-reduced-motion: reduce)').matches)return
-    track.current?.querySelectorAll<HTMLElement>('.pass').forEach(pass=>{
-      pass.animate([0,-9,5,-2,0.7,0].map(angle=>({rotate:angle*direction+'deg'})),
-        {duration:1100,easing:'ease-out'})
-    })
-  },[level])
   useEffect(()=>{
     const el=track.current!
     const sync=()=>{
@@ -43,14 +33,7 @@ export function Journey(){
       <div className="reel">
         {scenes.map(([year,role,place,,photo],i)=>
           <button key={year} className="pass" aria-label={role+' at '+place} aria-pressed={i===level}
-            style={{transform:'translateX('+((i-level)*112-50)+'%) rotate('+((i-level)*6-4)+'deg)'}}
-            onPointerEnter={e=>{
-              const pass=e.currentTarget
-              if(e.pointerType!=='mouse'||pass.getAnimations().length||matchMedia('(prefers-reduced-motion: reduce)').matches)return
-              const box=pass.getBoundingClientRect()
-              const side=e.clientX<box.left+box.width/2?-1:1
-              pass.animate([0,10,-6,3,-1,0].map(a=>({rotate:a*side+'deg'})),{duration:1050,easing:'ease-out'})
-            }}
+            style={{transform:'translateX('+((i-level)*112-50)+'%) rotate('+(-3)+'deg)'}}
             onClick={()=>jump(i)}>
             <img src={photo} alt="" draggable="false" />
             <span className="pass-copy"><strong>{role}</strong>{place}</span>

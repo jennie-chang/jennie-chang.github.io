@@ -6,7 +6,7 @@
   position:absolute;top:62px;left:50%;padding:0;
   width:min(210px,60vw);height:316px;border-radius:17px;
   background:#322d2b;box-shadow:0 12px 20px #39240b26;
-  transition:transform .48s cubic-bezier(.22,.8,.24,1.1),opacity .35s;opacity:.23
+  transition:transform .36s ease-in-out,opacity .35s;opacity:.23
 }
 .pass[aria-pressed=true]{opacity:1}
 .pass img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
@@ -22,4 +22,7 @@
 @media(max-height:650px),(prefers-reduced-motion:reduce){
 .journey{height:auto}.console{position:relative;top:auto}.console .pass{transition:none}
 }
-.console .pass{transform-origin:50% -62px}
+@media(prefers-reduced-motion:no-preference){
+  .rider.cruising .portrait{animation:drift 2.2s ease-in-out infinite alternate;transform:rotate(-7deg)}
+  @keyframes drift{from{translate:-5px 0}to{translate:5px 0}}
+}

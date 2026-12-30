@@ -15,15 +15,19 @@ export default function App(){
  let length=0,start=0,end=0
  let points:DOMPoint[]=[]
  let frame=0,position=scrollY,base=0,margin=0,width=0,max=1
+ let enter=0,exit=0,anchor=0,first=0,last=0
  const draw=()=>{
    frame=0
-   position+=.32*(scrollY-position)
-   if(Math.abs(scrollY-position)<.25)position=scrollY
-   else frame=requestAnimationFrame(draw)
-
-   const t=Math.min(1,Math.max(0,position/max))
-   const progress=Math.min(1,t*1.05)
-   const distance=start+(length-start)*progress
+   position=Math.max(0,scrollY)
+   const cruising=exit>enter && position>=enter && position<=exit
+   sticker.classList.toggle('cruising',cruising)
+   // During the pinned reel the thread advances one pixel per pixel scrolled.
+   let distance=start+(length-start)*Math.min(1,position*1.05/max)
+   if(exit>enter){
+     if(position<enter) distance=start+(first-start)*position/enter
+     else if(cruising) distance=first+position-enter
+     else distance=last+(length-last)*Math.min(1,(position-exit)*1.05/Math.max(1,max-exit))
+   }
    const index=Math.floor(distance/2)
    const a=points[index],b=points[index+1]
    const f=distance/2-index
@@ -52,19 +56,29 @@ export default function App(){
    const y=main.querySelector('header')!.offsetTop+135
    end=main.querySelector('footer')!.offsetTop
    const x=Math.min(64,main.clientWidth*.105)
+   const journey=main.querySelector<HTMLElement>('.journey')!
+   const reel=journey.querySelector<HTMLElement>('.console')!
+   const top=Math.max(74,innerHeight*.1)
+   anchor=top+145
+   enter=journey.offsetTop-anchor
+   exit=journey.offsetTop+journey.offsetHeight-reel.offsetHeight-top
+   if(journey.offsetHeight<=reel.offsetHeight)exit=enter
    const loop=(at:number)=>`C${-x*1.45} ${at-130} ${-x*.35} ${at+36} ${-x} ${at+24} S${-x*.65} ${at-76} ${-x} ${at+70}`
-   line.setAttribute('d',`M${main.clientWidth*.94} ${y} c-45 -42 -102 32 -182 0 s-10 -74 10 -25 Q195 ${y+42} 85 ${y} Q${-x} ${y-45} ${-x} ${y+105} ${loop(document.getElementById('work')!.offsetTop+100)} ${loop(document.getElementById('projects')!.offsetTop+100)} C${-x*1.6} ${end-380} ${-x*.35} ${end-280} ${-x} ${end-145} C${-x} ${end-35} ${main.clientWidth/2} ${end-125} ${main.clientWidth/2} ${end}`)
+   line.setAttribute('d',`M${main.clientWidth*.94} ${y} c-45 -42 -102 32 -182 0 s-10 -74 10 -25 Q195 ${y+42} 85 ${y} Q${-x} ${y-45} ${-x} ${y+105} V${journey.offsetTop+journey.offsetHeight-reel.offsetHeight+185} ${loop(document.getElementById('work')!.offsetTop+100)} ${loop(document.getElementById('projects')!.offsetTop+100)} C${-x*1.6} ${end-380} ${-x*.35} ${end-280} ${-x} ${end-145} C${-x} ${end-35} ${main.clientWidth/2} ${end-125} ${main.clientWidth/2} ${end}`)
    length=line.getTotalLength()
    line.style.strokeDasharray=String(length)
    start=0
    let best=Infinity
+   first=0
    for(let d=0;d<=length+2;d+=2){
      const pt=line.getPointAtLength(d)
      points.push(pt)
+     if(!first && pt.y>=enter+anchor) first=d-(pt.y-enter-anchor)
      const delta=Math.hypot(pt.x-82,pt.y-y)
      if(delta<best){best=delta;start=d}
 
    }
+   last=first+exit-enter
    schedule()
  }
  const observer=new ResizeObserver(layout)
