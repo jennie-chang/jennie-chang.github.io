@@ -1,13 +1,14 @@
 import { ActionSticker } from './components/Icons'
 import { Journey } from "./components/Journey"
 import { Footer } from './components/Footer'
-import { useLayoutEffect } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { work, projectGroups, email, navItems } from './data'
-import { navigate, pathFor } from './scroll'
+
 
 export default function App(){
+ const [current,setCurrent]=useState('about')
  useLayoutEffect(()=>{
- const restore=()=>document.getElementById(location.pathname.split('/')[1]||'about')?.scrollIntoView({behavior:'instant'})
+ const sections=navItems.map(({id})=>document.getElementById(id)!)
  const main=document.querySelector('main')!
  const line=main.querySelector('path')!
  const pin=main.querySelector<SVGSVGElement>('.pinned-thread')!
@@ -20,6 +21,15 @@ export default function App(){
  const draw=()=>{
    frame=0
    position=Math.max(0,scrollY)
+   const atBottom=position+innerHeight>=document.documentElement.scrollHeight-2
+   const threshold=Math.max(80,innerHeight*.25)
+   let visible='about'
+   for(const section of sections){
+     if(atBottom || section.getBoundingClientRect().top<=threshold) visible=section.id
+   }
+   setCurrent(visible)
+   const hash='#'+visible
+   if(location.hash!==hash) history.replaceState(history.state,'',hash)
    const cruising=exit>enter && position>=enter && position<=exit
    const pinned=cruising && !reduced.matches
    sticker.classList.toggle('cruising',pinned)
@@ -84,7 +94,7 @@ export default function App(){
    start=measure.getTotalLength()
    measure.setAttribute('d',turn)
    first=measure.getTotalLength()+enter+anchor-y-105
-   line.setAttribute('d',`${turn} ${career} ${loop(document.getElementById('work')!.offsetTop+100)} ${loop(document.getElementById('projects')!.offsetTop+100)} C${-x*1.6} ${end-380} ${-x*.35} ${end-280} ${-x} ${end-145} C${-x} ${end-35} ${main.clientWidth/2} ${end-125} ${main.clientWidth/2} ${end}`)
+   line.setAttribute('d',`${turn} ${career} ${loop(document.getElementById('work')!.offsetTop+100)} ${loop(document.getElementById('project')!.offsetTop+100)} C${-x*1.6} ${end-380} ${-x*.35} ${end-280} ${-x} ${end-145} C${-x} ${end-35} ${main.clientWidth/2} ${end-125} ${main.clientWidth/2} ${end}`)
    length=line.getTotalLength()
    line.style.strokeDasharray=String(length)
    last=first+exit-enter+curl.getTotalLength()-240
@@ -93,7 +103,7 @@ export default function App(){
  }
  const observer=new ResizeObserver(layout)
  observer.observe(main)
- restore()
+ sections.find(section=>section.id===location.hash.slice(1))?.scrollIntoView({behavior:'instant'})
  layout()
  const photo=sticker.querySelector('img')!
  let active=true
@@ -104,8 +114,7 @@ export default function App(){
  })
  addEventListener("scroll",schedule,{passive:true})
  addEventListener("resize",layout)
- addEventListener('popstate',restore)
- return ()=>{active=false;cancelAnimationFrame(frame);frame=0;observer.disconnect();removeEventListener("scroll",schedule);removeEventListener("resize",layout);removeEventListener('popstate',restore)}
+ return ()=>{active=false;cancelAnimationFrame(frame);frame=0;observer.disconnect();removeEventListener("scroll",schedule);removeEventListener("resize",layout)}
  },[])
  return <main id="about">
  <svg className="thread" aria-hidden="true"><path /></svg>
@@ -113,7 +122,7 @@ export default function App(){
    <path d="M0 -3000 V-240"/>
    <path className="curl"/>
  </svg>
- <nav>{navItems.map(n=><a key={n.id} href={pathFor(n.id)} onClick={e=>navigate(e,n.id)}>{n.label}</a>)}</nav>
+ <nav>{navItems.map(n=><a key={n.id} href={'#'+n.id} aria-current={current===n.id?'location':undefined}>{n.label}</a>)}</nav>
  <header>
  <div className="sticker-space"><div className="rider"><div className="portrait"><img src="/profile.jpg" alt="Jennie Chang" fetchPriority="high" draggable="false"/></div></div></div>
  <h1>Hi, I’m Jennie<span>.</span></h1>
@@ -151,7 +160,7 @@ export default function App(){
    </a>
  )}
  </div></div></details>)}</div></section>
- <section id="projects"><h2>Selected projects</h2>{projectGroups.flatMap(g=>g.projects).map(p=><a className="project" key={p.title} href={p.href} target="_blank" rel="noreferrer"><div><b><img className="mark" src={`/marks/${p.mark}.png`} alt=""/>{p.title}</b><small>{p.description}</small></div>↗</a>)}</section>
+ <section id="project"><h2>Selected projects</h2>{projectGroups.flatMap(g=>g.projects).map(p=><a className="project" key={p.title} href={p.href} target="_blank" rel="noreferrer"><div><b><img className="mark" src={`/marks/${p.mark}.png`} alt=""/>{p.title}</b><small>{p.description}</small></div>↗</a>)}</section>
  <section id="contact"><h2>Let’s talk<span>.</span></h2><div className="actions contact-actions">
    <a href={'mailto:'+email}><ActionSticker icon="email"/>Email me <span aria-hidden="true">↗</span></a>
    <a href="https://www.linkedin.com/in/jennie-chang1/"><ActionSticker icon="linkedin"/>LinkedIn <span aria-hidden="true">↗</span></a>

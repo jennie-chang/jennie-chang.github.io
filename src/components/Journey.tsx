@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import './journey.css'
 
 const scenes = [
-  ['2022','TV Reporter','Eastern Broadcasting','I covered business and technology live for 210K+ viewers.','/profile.jpg'],
-  ['2024','Podcast Host','Hua Nan Bank','I took the mic again, this time for a banking podcast averaging 45K views per episode.','/profile.jpg'],
-  ['2025','Marketing Analyst','USC Marshall','I used social data to shape our stories and grew Instagram reach by 254%.','/profile.jpg'],
-  ['2026','Growth Intern','Sonia AI','I tested creator content that drew 94K+ Instagram views in 60 days.','/profile.jpg'],
+  ['2022','TV Reporter','Eastern Broadcasting','I covered business and technology live for 210K+ viewers.','/images/tv-reporter.jpg'],
+  ['2024','Podcast Host','Hua Nan Bank','I took the mic again, this time for a banking podcast averaging 45K views per episode.','/images/podcast-host.jpg'],
+  ['2025','Marketing Analyst','USC Marshall','I used social data to shape our stories and grew Instagram reach by 254%.','/images/usc-team.jpg'],
+  ['2026','Growth Intern','Sonia AI','I tested creator content that drew 94K+ Instagram views in 60 days.','/images/sonia-team.jpg'],
 ]
 
 // Reserve the last part of the pinned scroll for reading the final card.

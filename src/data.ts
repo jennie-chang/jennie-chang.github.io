@@ -3,7 +3,7 @@ export const email = 'hua-chen.chang.2026@marshall.usc.edu'
 export const navItems = [
   { id: 'about', label: 'About' },
   { id: 'work', label: 'Work' },
-  { id: 'projects', label: 'Projects' },
+  { id: 'project', label: 'Projects' },
   { id: 'contact', label: 'Contact' },
 ] as const
 

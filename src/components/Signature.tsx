@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import { navigate } from '../scroll'
 import './signature.css'
 
 const bayer = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5]
@@ -76,9 +75,9 @@ export function Signature() {
   return <div className="signature">
     <div className="credits">
       <div><b>© Jennie C.</b> All Rights Reserved</div>
-      <a href="/" onClick={event=>navigate(event,'about')}>Site by Jennie</a>
+      <a href="#about">Site by Jennie</a>
     </div>
-    <a href="/" aria-label="Jennie C. — Back to top" onClick={event=>navigate(event,'about')}>
+    <a href="#about" aria-label="Jennie C. — Back to top">
       Jennie C.<canvas ref={layer} aria-hidden="true"/>
     </a>
   </div>
