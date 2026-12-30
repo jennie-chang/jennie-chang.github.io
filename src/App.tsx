@@ -118,7 +118,7 @@ export default function App(){
  <h1>Hi, I’m Jennie<span>.</span></h1>
  <p>I’m a former TV reporter turned marketing analyst in Los Angeles.</p>
  <p>I used to ask what makes someone stop and watch. Now I study what makes them click, sign up, and come back.</p>
- <p>I’m studying marketing analytics at <b>USC Marshall</b>.</p>
+ <p>I’m studying marketing analytics at <b className="school"><img className="mark" src="/marks/usc.png" alt=""/>USC Marshall</b>.</p>
  </header>
  <Journey />
  <section id="work"><h2>Where I’ve worked</h2>
@@ -138,11 +138,13 @@ export default function App(){
        event.currentTarget.querySelector('summary')?.focus()
      }
    }}>
- <summary><div><b>{w.company}</b><small>{w.role}</small></div><time>{w.date}</time></summary>
+ <summary><div><b><img className="mark" src={`/marks/${w.mark}.png`} alt=""/>{w.company}</b><small>{w.role}</small></div><time>{w.date}</time></summary>
  <div className="work-panel"><ul>{w.bullets.map(t=><li key={t}>{t}</li>)}</ul>
- {(w.action==='sonia'?[{label:'Website',href:'https://soniahealth.com'},{label:'Instagram',href:'https://www.instagram.com/talktosonia/'}]:w.action==='media'?[{label:w.cta,href:w.href}]:w.links).map(l=><a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>)}</div></details>)}</div></section>
+ <div className="actions work-actions">
+ {(w.action==='sonia'?[{label:'Website',href:'https://soniahealth.com'},{label:'Instagram',href:'https://www.instagram.com/talktosonia/'}]:w.action==='media'?[{label:w.cta,href:w.href}]:w.links).map(l=><a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label} <span aria-hidden="true">↗</span></a>)}
+ </div></div></details>)}</div></section>
  <section id="projects"><h2>Selected projects</h2>{projectGroups.flatMap(g=>g.projects).map(p=><a className="project" key={p.title} href={p.href} target="_blank" rel="noreferrer"><div><b>{p.title}</b><small>{p.description}</small></div>↗</a>)}</section>
- <section id="contact"><h2>Let’s talk<span>.</span></h2><div className="contact-actions">
+ <section id="contact"><h2>Let’s talk<span>.</span></h2><div className="actions contact-actions">
    <a href={'mailto:'+email}>Email me <span aria-hidden="true">↗</span></a>
    <a href="https://www.linkedin.com/in/jennie-chang1/">LinkedIn <span aria-hidden="true">↗</span></a>
  </div></section>

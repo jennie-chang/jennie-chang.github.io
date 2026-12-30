@@ -10,6 +10,7 @@ export const navItems = [
 export type LinkIcon = 'linkedin' | 'instagram'
 
 type WorkBase = {
+  mark: string
   company: string
   role: string
   date: string
@@ -38,6 +39,7 @@ export const work: WorkItem[] = [
   {
     id: 'sonia-experience',
     action: 'sonia',
+    mark: 'sonia',
     company: 'Sonia AI (Y Combinator W24)',
     role: 'Growth Intern',
     date: 'June 2026 – August 2026',
@@ -50,6 +52,7 @@ export const work: WorkItem[] = [
   },
   {
     action: 'links',
+    mark: 'usc',
     company: 'USC Marshall',
     role: 'Marketing Analyst',
     date: 'Sep 2025 – Present',
@@ -73,6 +76,7 @@ export const work: WorkItem[] = [
   },
   {
     action: 'media',
+    mark: 'hncb',
     company: 'Hua Nan Bank',
     role: 'CRM Strategy & Podcast Host',
     date: 'Sep 2024 – Jul 2025',
@@ -89,6 +93,7 @@ export const work: WorkItem[] = [
   },
   {
     action: 'media',
+    mark: 'ebc',
     company: 'Eastern Broadcasting Co.',
     role: 'TV Reporter & Anchor',
     date: 'Jul 2022 – Jul 2024',

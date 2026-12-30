@@ -27,7 +27,6 @@ time{margin-left:auto;font-size:13px}
 small{display:block;color:#625e58;margin-top:4px}
 details,.project{border-bottom:1px solid #dedad2}
 li{font-size:16px;margin-bottom:12px}
-details a{display:inline-block;margin:0 18px 22px 0}
 @media(max-width:650px){main{margin-left:15%}main>nav{gap:clamp(10px,3.6vw,18px);font-size:13px}main>nav a{padding:12px 0;margin:-12px 0}time{max-width:90px;font-size:11px}summary{gap:6px}body{font-size:16px}}
 .portrait img{object-fit:fill;object-position:center;box-sizing:border-box;padding:178px 0 0;background:url(/profile.jpg) center 21%/160% auto no-repeat}
 
@@ -72,12 +71,12 @@ header .rider.cruising .portrait{animation:none;transform:rotate(-7deg)}
 
 .sticker-space .portrait:not(.ready){visibility:hidden}
 
-.contact-actions{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:18px}
-.contact-actions a{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:50px;padding:0 23px;border-radius:30px;border:1.5px solid currentColor;font-size:16px;font-weight:600;text-decoration:none;transition:background .18s,color .18s}
-.contact-actions a:first-child{background:#bd3826;border-color:#bd3826;color:#fff}
-.contact-actions span{color:inherit;font-size:20px}
-.contact-actions a:is(:hover,:focus-visible){background:#24211e;color:#fff;border-color:#24211e}
-@media(max-width:520px){.contact-actions{gap:8px}.contact-actions a{flex:1;gap:7px;font-size:14px;padding:0 9px;white-space:nowrap}}
+.actions{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:18px}
+.actions a{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:50px;padding:0 23px;border-radius:30px;border:1.5px solid currentColor;font-size:16px;font-weight:600;text-decoration:none;transition:background .18s,color .18s}
+.actions a:first-child{background:#bd3826;border-color:#bd3826;color:#fff}
+.actions span{color:inherit;font-size:20px}
+.actions a:is(:hover,:focus-visible){background:#24211e;color:#fff;border-color:#24211e}
+@media(max-width:520px){.actions{gap:8px}.actions a{flex:1;gap:7px;font-size:14px;padding:0 9px;white-space:nowrap}}
 
 @media (min-width:1180px) {
   .work-list { position:relative }
@@ -100,5 +99,20 @@ header .rider.cruising .portrait{animation:none;transform:rotate(-7deg)}
   .work-panel ul { margin:0; padding-left:16px }
   .work-panel li { font-size:inherit; line-height:1.55 }
   .work-panel li::marker { color:var(--red) }
-  .work-panel a { margin:4px 16px 8px 0; font-weight:600 }
 }
+
+.school { white-space:nowrap }
+.mark {
+  width:1em;
+  height:1em;
+  vertical-align:-.13em;
+  margin-right:.35em;
+  border-radius:25%;
+  background:white;
+  box-shadow:0 0 0 1.5px white, 0 2px 4px #432c1938;
+  transform:rotate(-6deg);
+}
+.work-list details:nth-child(even) .mark { transform:rotate(5deg) }
+.work-actions { gap:8px; padding:4px 2px 18px }
+.work-actions a { flex:none; min-height:40px; padding:0 12px; font-size:14px; gap:6px }
+.work-actions span { font-size:16px }
