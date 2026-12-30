@@ -58,9 +58,9 @@ footer .pass{display:block;position:absolute;top:90px;left:0;background:#322d2b;
 section{scroll-margin-top:64px}
 .missing{min-height:100svh;box-sizing:border-box;display:grid;align-content:center;text-align:center;margin:auto}
 .digits{position:relative;display:flex;align-items:center;justify-content:center;font-size:min(25vw,178px);font-weight:800;line-height:1}
-.digits svg{bottom:-18%;width:92%;left:4%}
+.digits svg{top:calc(100% + 12px);width:92%;left:4%}
 .digits .rider{cursor:pointer}
-.missing h1{font-size:clamp(28px,5vw,52px);margin-top:15%}
+.missing h1{font-size:clamp(28px,5vw,52px);margin-top:calc(15% + 30px)}
 .missing a+a{margin-left:26px}
 @media(max-width:650px){.digits .rider{zoom:.55}}
 @media(prefers-reduced-motion:no-preference){.digits .rider:focus-visible .portrait{animation:wiggle .56s ease-in-out infinite}}

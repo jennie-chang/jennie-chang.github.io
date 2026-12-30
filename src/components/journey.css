@@ -24,8 +24,11 @@
 }
 
 .pinned-thread{
-  position:fixed;visibility:hidden;pointer-events:none;
+  position:fixed;left:var(--fixed-x);top:var(--fixed-y);visibility:hidden;pointer-events:none;
   width:1px;height:1px;overflow:visible;fill:none;
   stroke:var(--red);stroke-width:3;stroke-linecap:round;
 }
 .pinned-thread .curl{scale:var(--size);transform-origin:0 0;opacity:var(--loop)}
+
+.pinned-thread.released{position:absolute;left:var(--page-x);top:var(--page-y)}
+.pinned-thread.released path:first-child{display:none}

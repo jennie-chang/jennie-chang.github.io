@@ -24,11 +24,11 @@ export default function App(){
    const pinned=cruising && !reduced.matches
    sticker.classList.toggle('cruising',pinned)
    line.style.visibility=pinned?'hidden':'visible'
-   pin.style.visibility=pinned?'visible':'hidden'
-   if(pinned){
-     const fade=Math.min(1,(position-enter)/65,(exit-position)/65)
-     pin.style.setProperty('--loop',String(fade))
-   }
+   // Release the loop into the page at the exact point where the reel unpins.
+   const released=exit>enter && position>exit && !reduced.matches
+   pin.style.visibility=pinned || released?'visible':'hidden'
+   pin.classList.toggle('released',released)
+   pin.style.setProperty('--loop',String(Math.min(1,Math.max(0,(position-enter)/65))))
    // During the pinned reel the thread advances one pixel per pixel scrolled.
    let distance=start+(length-start)*Math.min(1,position*1.05/max)
    if(exit>enter){
@@ -71,12 +71,14 @@ export default function App(){
    const top=Math.max(74,innerHeight*.1)
    anchor=top+145
    // Keep the endpoint in viewport coordinates while the badge deck is sticky.
-   pin.style.left=(margin-x)+'px'
-   pin.style.top=anchor+'px'
+   pin.style.setProperty("--fixed-x",(margin-x)+"px")
+   pin.style.setProperty("--page-x",-x+"px")
+   pin.style.setProperty('--fixed-y',anchor+'px')
    pin.style.setProperty('--size',String(Math.min(1,x/50)))
    enter=journey.offsetTop-anchor
    exit=journey.offsetTop+journey.offsetHeight-reel.offsetHeight-top
    if(journey.offsetHeight<=reel.offsetHeight)exit=enter
+   pin.style.setProperty("--page-y",(exit+anchor)+"px")
    const loop=(at:number)=>`C${-x*1.45} ${at-130} ${-x*.35} ${at+36} ${-x} ${at+24} S${-x*.65} ${at-76} ${-x} ${at+70}`
    line.setAttribute('d',`M${main.clientWidth*.94} ${y} c-45 -42 -102 32 -182 0 s-10 -74 10 -25 Q195 ${y+42} 85 ${y} Q${-x} ${y-45} ${-x} ${y+105} V${journey.offsetTop+journey.offsetHeight-reel.offsetHeight+185} ${loop(document.getElementById('work')!.offsetTop+100)} ${loop(document.getElementById('projects')!.offsetTop+100)} C${-x*1.6} ${end-380} ${-x*.35} ${end-280} ${-x} ${end-145} C${-x} ${end-35} ${main.clientWidth/2} ${end-125} ${main.clientWidth/2} ${end}`)
    length=line.getTotalLength()
@@ -110,7 +112,7 @@ export default function App(){
  <svg className="thread" aria-hidden="true"><path /></svg>
  <svg className="pinned-thread" aria-hidden="true">
    <path d="M0 -3000 V0"/>
-   <path className="curl" d="M0 0 C0 42 38 30 30 10 C22 -8 -2 16 1 49"/>
+   <path className="curl" d="M0 0 C0 38 35 34 32 14 C29 -5 6 19 0 0"/>
  </svg>
  <nav>{navItems.map(n=><a key={n.id} href={pathFor(n.id)} onClick={e=>navigate(e,n.id)}>{n.label}</a>)}</nav>
  <header>
