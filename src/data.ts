@@ -111,6 +111,7 @@ export const work: WorkItem[] = [
 ]
 
 export type Project = {
+  mark: string
   image: string
   alt: string
   imageClass?: string
@@ -124,6 +125,7 @@ export const projectGroups: { label: string; projects: Project[] }[] = [
     label: 'Tech Marketing',
     projects: [
       {
+        mark: 'chatgpt',
         image: 'images/chatgpt.jpg',
         alt: 'ChatGPT',
         imageClass: 'proj-card-img--white',
@@ -133,6 +135,7 @@ export const projectGroups: { label: string; projects: Project[] }[] = [
         href: 'https://drive.google.com/file/d/1J-k5lgfbHvhb-cCuS-oXKmxgTTwUmICY/view?usp=sharing',
       },
       {
+        mark: 'nvidia',
         image: 'images/nvidia.jpg',
         alt: 'NVIDIA',
         imageClass: 'proj-card-img--white',
@@ -142,6 +145,7 @@ export const projectGroups: { label: string; projects: Project[] }[] = [
         href: 'https://drive.google.com/file/d/1BSr3DFrlnaNbDKIA5Gq_NCSYLkAL2Vta/view?usp=sharing',
       },
       {
+        mark: 'amazon',
         image: 'images/amazon.jpg',
         alt: 'Amazon',
         imageClass: 'proj-card-img--white',
@@ -156,6 +160,7 @@ export const projectGroups: { label: string; projects: Project[] }[] = [
     label: 'Paid Media & Content Strategy',
     projects: [
       {
+        mark: 'unwell',
         image: 'images/unwell.jpg',
         alt: 'Unwell',
         title: 'Unwell — GTM Strategy',
@@ -164,6 +169,7 @@ export const projectGroups: { label: string; projects: Project[] }[] = [
         href: 'https://drive.google.com/file/d/1NJ1XdJiLb0HEAWQ5WdNtgJs6Vr_k_7Wu/view?usp=sharing',
       },
       {
+        mark: 'usc',
         image: 'images/usc.jpg',
         alt: 'USC Marshall Presidential Dashboard',
         imageClass: 'proj-card-img--usc',

@@ -143,7 +143,7 @@ export default function App(){
  <div className="actions work-actions">
  {(w.action==='sonia'?[{label:'Website',href:'https://soniahealth.com'},{label:'Instagram',href:'https://www.instagram.com/talktosonia/'}]:w.action==='media'?[{label:w.cta,href:w.href}]:w.links).map(l=><a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label} <span aria-hidden="true">↗</span></a>)}
  </div></div></details>)}</div></section>
- <section id="projects"><h2>Selected projects</h2>{projectGroups.flatMap(g=>g.projects).map(p=><a className="project" key={p.title} href={p.href} target="_blank" rel="noreferrer"><div><b>{p.title}</b><small>{p.description}</small></div>↗</a>)}</section>
+ <section id="projects"><h2>Selected projects</h2>{projectGroups.flatMap(g=>g.projects).map(p=><a className="project" key={p.title} href={p.href} target="_blank" rel="noreferrer"><div><b><img className="mark" src={`/marks/${p.mark}.png`} alt=""/>{p.title}</b><small>{p.description}</small></div>↗</a>)}</section>
  <section id="contact"><h2>Let’s talk<span>.</span></h2><div className="actions contact-actions">
    <a href={'mailto:'+email}>Email me <span aria-hidden="true">↗</span></a>
    <a href="https://www.linkedin.com/in/jennie-chang1/">LinkedIn <span aria-hidden="true">↗</span></a>
