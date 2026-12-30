@@ -11,7 +11,7 @@ export default function App(){
  const line=main.querySelector('path')!
  const pin=main.querySelector<SVGSVGElement>('.pinned-thread')!
  const sticker=main.querySelector<HTMLElement>('.rider')!
- const tag=main.querySelector<HTMLButtonElement>('footer button')!
+ const tag=main.querySelector<HTMLAnchorElement>('footer .badge-link')!
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  let length=0,start=0,end=0
  let frame=0,position=scrollY,base=0,margin=0,width=0,max=1
@@ -25,11 +25,11 @@ export default function App(){
    line.style.visibility=pinned?'hidden':'visible'
    pin.style.visibility=pinned?'visible':'hidden'
    // During the pinned reel the thread advances one pixel per pixel scrolled.
-   let distance=start+(length-start)*Math.min(1,position*1.05/max)
+   let distance=start+(length-start)*Math.min(1,position/max)
    if(exit>enter){
      if(position<enter) distance=start+(first-start)*position/enter
      else if(cruising) distance=first+position-enter
-     else distance=last+(length-last)*Math.min(1,(position-exit)*1.05/Math.max(1,max-exit))
+     else distance=last+(length-last)*Math.min(1,(position-exit)/Math.max(1,max-exit))
    }
    const pt=line.getPointAtLength(distance)
    const shrink=Math.min(1,(distance-start)/155)
@@ -52,7 +52,10 @@ export default function App(){
  const layout=()=>{
    margin=main.getBoundingClientRect().left
    width=main.clientWidth
-   max=Math.max(1,document.documentElement.scrollHeight-innerHeight)
+   // Finish the thread while the contact buttons are still near mid-screen.
+   const actions=main.querySelector<HTMLElement>('.contact-actions')!
+   const center=actions.getBoundingClientRect().top+scrollY+actions.clientHeight/2
+   max=Math.max(1,Math.min(document.documentElement.scrollHeight-innerHeight,center-innerHeight*.43))
    base=main.querySelector('header')!.offsetTop+main.querySelector<HTMLElement>('.sticker-space')!.offsetTop
    const y=main.querySelector('header')!.offsetTop+135
    end=main.querySelector('footer')!.offsetTop

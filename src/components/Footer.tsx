@@ -2,12 +2,13 @@ import { Signature } from "./Signature"
 import { useRef } from 'react'
 
 export function Footer(){
- const origin=useRef(0)
+ const origin=useRef({x:0,y:0})
+ const dragged=useRef(false)
  const lastDodge=useRef(-Infinity)
  return <footer>
    <div className="sensor" onPointerEnter={e=>{
      if(e.pointerType!=='mouse'||e.buttons||performance.now()-lastDodge.current<850)return
-     const button=e.currentTarget.querySelector('button')!
+     const button=e.currentTarget.querySelector('a')!
      const rect=e.currentTarget.getBoundingClientRect()
      const direction=e.clientX<rect.left+rect.width/2?-1:1
      lastDodge.current=performance.now()
@@ -16,15 +17,20 @@ export function Footer(){
      void button.offsetWidth
      button.classList.add('dodge')
    }}>
-   <button aria-label="Swing Jennie Chang’s badge"
+   <a className="badge-link" href="https://www.linkedin.com/in/jennie-chang1/"
+    target="_blank" rel="noopener noreferrer" draggable={false}
+    aria-label="Jennie Chang on LinkedIn (opens in a new tab)"
     onPointerDown={e=>{
-      origin.current=e.clientX
+      if(e.button!==0)return
+      dragged.current=false
+      origin.current={x:e.clientX,y:e.clientY}
       e.currentTarget.setPointerCapture(e.pointerId)
       e.currentTarget.classList.remove('swing','dodge')
     }}
     onPointerMove={e=>{
       if(!e.currentTarget.hasPointerCapture(e.pointerId))return
-      e.currentTarget.style.setProperty('--angle',Math.max(-33,Math.min(33,(origin.current-e.clientX)*.35))+'deg')
+      if(Math.hypot(e.clientX-origin.current.x,e.clientY-origin.current.y)>6)dragged.current=true
+      e.currentTarget.style.setProperty('--angle',Math.max(-33,Math.min(33,(origin.current.x-e.clientX)*.35))+'deg')
     }}
     onLostPointerCapture={e=>{
       e.currentTarget.classList.remove('swing','dodge')
@@ -32,13 +38,10 @@ export function Footer(){
       e.currentTarget.classList.add('swing')
     }}
     onClick={e=>{
-      if(e.detail)return
-      e.currentTarget.style.setProperty('--angle','22deg')
-      e.currentTarget.classList.remove('swing','dodge')
-      void e.currentTarget.offsetWidth
-      e.currentTarget.classList.add('swing')
+      if(e.detail && dragged.current)e.preventDefault()
+      dragged.current=false
     }}>
     <span className="pass"><img src="/profile.jpg" alt="" draggable="false"/><span className="pass-copy"><strong>Jennie Chang</strong>Los Angeles, CA</span></span>
-   </button>
+   </a>
  </div><Signature /></footer>
 }
