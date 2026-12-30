@@ -10,6 +10,7 @@ export default defineConfig({
       generateBundle(_, bundle) {
         const page = bundle['index.html']
         if (page?.type !== 'asset') this.error('Missing index.html')
+        this.emitFile({ type: 'asset', fileName: '404.html', source: page.source })
         for (const section of ['work', 'projects', 'contact']) {
           this.emitFile({ type: 'asset', fileName: section + '/index.html', source: page.source })
         }

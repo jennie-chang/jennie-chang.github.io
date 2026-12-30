@@ -22,3 +22,4 @@
 @media(max-height:650px),(prefers-reduced-motion:reduce){
 .journey{height:auto}.console{position:relative;top:auto}.console .pass{transition:none}
 }
+.console .pass{transform-origin:50% -62px}

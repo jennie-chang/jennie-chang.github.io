@@ -13,27 +13,42 @@ export default function App(){
  const tag=main.querySelector<HTMLButtonElement>('footer button')!
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  let length=0,start=0,end=0
+ let points:DOMPoint[]=[]
+ let frame=0,position=scrollY,base=0,margin=0,width=0,max=1
  const draw=()=>{
-   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight)
-   const t=Math.min(1,Math.max(0,scrollY/max))
+   frame=0
+   position+=.32*(scrollY-position)
+   if(Math.abs(scrollY-position)<.25)position=scrollY
+   else frame=requestAnimationFrame(draw)
+
+   const t=Math.min(1,Math.max(0,position/max))
    const progress=Math.min(1,t*1.05)
    const distance=start+(length-start)*progress
-   const pt=line.getPointAtLength(distance)
+   const index=Math.floor(distance/2)
+   const a=points[index],b=points[index+1]
+   const f=distance/2-index
+   const pt={x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f}
    const shrink=Math.min(1,(distance-start)/155)
-   const margin=main.getBoundingClientRect().left
-   const scale=.84-shrink*(.84-Math.min(.46,main.clientWidth/1250))
+
+   const scale=.84-shrink*(.84-Math.min(.46,width/1250))
    // Anchor the bottom of the portrait first, then its right edge.
    const cx=Math.max(94*scale-margin,pt.x-shrink*90*scale)
    const cy=pt.y-(1-shrink)*85*scale
-   const header=main.querySelector('header')!
+
    const reveal=reduced.matches?1:Math.min(1,Math.max(0,(distance-length+75)/75))
    line.style.strokeDashoffset=String(reduced.matches?0:length-distance)
-   sticker.style.transform=reduced.matches?'none':`translate(${cx-82.5}px,${cy-header.offsetTop-sticker.offsetTop-89}px) scale(${scale})`
+   sticker.style.transform=reduced.matches?'none':`translate(${cx-82.5}px,${cy-base-89}px) scale(${scale})`
    sticker.style.opacity=String(reduced.matches?1:1-reveal)
    tag.style.setProperty('--drop',String(reveal))
    tag.style.visibility=reveal>0?'visible':'hidden'
  }
+ const schedule=()=>{if(!frame) frame=requestAnimationFrame(draw)}
  const layout=()=>{
+   margin=main.getBoundingClientRect().left
+   width=main.clientWidth
+   max=Math.max(1,document.documentElement.scrollHeight-innerHeight)
+   base=main.querySelector('header')!.offsetTop+sticker.offsetTop
+   points=[]
    const y=main.querySelector('header')!.offsetTop+135
    end=main.querySelector('footer')!.offsetTop
    const x=Math.min(64,main.clientWidth*.105)
@@ -43,23 +58,25 @@ export default function App(){
    line.style.strokeDasharray=String(length)
    start=0
    let best=Infinity
-   for(let d=0;d<length;d+=2){
+   for(let d=0;d<=length+2;d+=2){
      const pt=line.getPointAtLength(d)
+     points.push(pt)
      const delta=Math.hypot(pt.x-82,pt.y-y)
      if(delta<best){best=delta;start=d}
 
    }
-   draw()
+   schedule()
  }
  const observer=new ResizeObserver(layout)
  observer.observe(main)
  layout()
  restore()
- draw()
- addEventListener("scroll",draw,{passive:true})
+ position=scrollY
+ schedule()
+ addEventListener("scroll",schedule,{passive:true})
  addEventListener("resize",layout)
  addEventListener('popstate',restore)
- return ()=>{observer.disconnect();removeEventListener("scroll",draw);removeEventListener("resize",layout);removeEventListener('popstate',restore)}
+ return ()=>{cancelAnimationFrame(frame);frame=0;observer.disconnect();removeEventListener("scroll",schedule);removeEventListener("resize",layout);removeEventListener('popstate',restore)}
  },[])
  return <main id="about">
  <svg className="thread" aria-hidden="true"><path /></svg>

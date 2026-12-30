@@ -31,23 +31,18 @@ details a,#contact a{display:inline-block;margin:0 18px 22px 0}
 .portrait img{object-fit:fill;object-position:center;box-sizing:border-box;padding:178px 0 0;background:url(/profile.png) center 21%/160% auto no-repeat}
 
 .thread{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
-.rider{width:165px;height:178px;position:relative;z-index:2;cursor:grab}
-footer{margin-top:115px;height:375px;display:flex;justify-content:center}
-footer button{position:relative;transform-origin:50% 0;transform:rotate(var(--angle,0deg));width:210px;height:340px;padding:0;border:0;background:none;touch-action:none;cursor:grab;user-select:none;font:inherit;opacity:var(--drop);scale:1 var(--drop)}
+.rider{width:165px;height:178px;position:relative;z-index:2;touch-action:pan-y;will-change:transform;cursor:grab}
+footer{margin-top:115px;height:435px;display:flex;justify-content:center}
+footer button{position:relative;transform-origin:50% 0;transform:rotate(var(--angle,0deg));width:210px;height:406px;padding:0;border:0;background:none;touch-action:none;cursor:grab;user-select:none;font:inherit;opacity:var(--drop);scale:1 var(--drop)}
 footer button:active{cursor:grabbing}
-footer button:before{content:'';position:absolute;left:calc(50% - 3px);top:-2px;height:96px;width:6px;background:var(--red);border-radius:5px;z-index:1}
-.card{position:absolute;inset:72px 0 0;display:grid;justify-items:center;align-content:start;background:linear-gradient(140deg,#ee593e,#bd321f);color:#fff9eb;border:1px solid #a53723;border-radius:19px;box-shadow:inset 0 2px 2px #ffffff60,0 15px 25px -12px #59200d66}
-.card:before{content:'';width:31px;height:7px;background:#faf8f1;border:2px solid #852416;border-radius:10px;margin:13px 0}
-.card img{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:center 26%;border:3px solid white}
-.card strong{font-size:41px;letter-spacing:-.065em;line-height:.9;margin:10px 0}
-.card small{color:inherit;font-size:12px}
+footer .pass{display:block;position:absolute;top:90px;left:0;background:#322d2b;width:100%;height:316px;border-radius:17px;box-shadow:0 12px 20px #39240b26}
 @media(prefers-reduced-motion:no-preference){
 .rider:hover .portrait,.rider:active .portrait{animation:wiggle .56s ease-in-out infinite}
 @keyframes wiggle{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(12deg) scale(1.08)}}
 .swing{animation:swing 1.6s ease-in-out forwards}
 @keyframes swing{0%{transform:rotate(var(--angle,18deg))}25%{transform:rotate(calc(var(--angle,18deg)*-.65))}48%{transform:rotate(calc(var(--angle,18deg)*.37))}68%{transform:rotate(calc(var(--angle,18deg)*-.18))}85%{transform:rotate(2deg)}100%{transform:rotate(0)}}
 }
-.sensor{width:210px;height:340px}
+.sensor{width:210px;height:406px}
 @media(prefers-reduced-motion:no-preference){
  .dodge{animation:dodge 1.25s ease-in-out forwards}
  @keyframes dodge{
@@ -60,3 +55,11 @@ footer button:before{content:'';position:absolute;left:calc(50% - 3px);top:-2px;
 }
 
 section{scroll-margin-top:64px}
+.missing{min-height:100svh;box-sizing:border-box;display:grid;align-content:center;text-align:center;margin:auto}
+.digits{position:relative;display:flex;align-items:center;justify-content:center;font-size:min(25vw,178px);font-weight:800;line-height:1}
+.digits svg{bottom:-18%;width:92%;left:4%}
+.digits .rider{cursor:pointer}
+.missing h1{font-size:clamp(28px,5vw,52px);margin-top:15%}
+.missing a+a{margin-left:26px}
+@media(max-width:650px){.digits .rider{zoom:.55}}
+@media(prefers-reduced-motion:no-preference){.digits .rider:focus-visible .portrait{animation:wiggle .56s ease-in-out infinite}}
