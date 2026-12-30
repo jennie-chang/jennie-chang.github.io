@@ -1,6 +1,9 @@
 import { useEffect } from 'react'
 
-const sectionIds = ['about', 'work', 'projects', 'contact']
+import { navItems } from '../data'
+import { pathFor } from '../scroll'
+
+const sectionIds = navItems.map(item => item.id)
 
 export function usePageEffects() {
   useEffect(() => {
@@ -25,16 +28,22 @@ export function usePageEffects() {
         if (el && el.offsetTop <= scrollY) current = id
       }
       navLinks.forEach((link) => {
-        link.classList.toggle('nav-active', link.getAttribute('href') === `#${current}`)
+        link.classList.toggle('nav-active', link.getAttribute('href') === pathFor(current))
       })
       mobLinks.forEach((link) => {
-        const active = link.getAttribute('href') === `#${current}`
+        const active = link.getAttribute('href') === pathFor(current)
         link.style.color = active ? '#c0305a' : '#1a1a1a'
         link.style.fontWeight = active ? '600' : '500'
       })
     }
 
     window.addEventListener('scroll', onScroll, { passive: true })
+    const restoreSection = () => {
+      const id = location.hash.slice(1) || location.pathname.split('/')[1] || 'top'
+      document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+    }
+    restoreSection()
+    window.addEventListener('popstate', restoreSection)
     onScroll()
 
     let contactObs: IntersectionObserver | undefined
@@ -97,6 +106,7 @@ export function usePageEffects() {
     }
 
     return () => {
+      window.removeEventListener('popstate', restoreSection)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('mousemove', onMove)
       cancelAnimationFrame(raf)

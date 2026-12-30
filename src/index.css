@@ -212,7 +212,7 @@
 
   /* Mobile dropdown — rebuilt with simple display toggle, no transitions */
   #mob-menu {
-    display: none !important;
+    display: none;
     position: fixed;
     top: 58px;
     right: 16px;
@@ -240,8 +240,7 @@
 
   @media (max-width: 720px) {
     .nav-links { display: none; }
-    /* burger hidden on mobile */
-    .nav-burger { display: none !important; }
+    .nav-burger { display: flex; }
     /* Force all reveal elements visible — bypass IntersectionObserver on mobile */
     .reveal {
       opacity: 1 !important;

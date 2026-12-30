@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { navItems } from '../data'
-import { scrollToId } from '../scroll'
+import { navigate, pathFor } from '../scroll'
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -24,7 +24,7 @@ export function SiteHeader() {
     <>
       <header className="nav" id="nav">
         <div className="wrap nav-inner">
-          <a href="#top" className="logo">
+          <a href="/" onClick={(event) => navigate(event, 'top')} className="logo">
             <span className="dot" />
             Jennie Chang
           </a>
@@ -32,10 +32,9 @@ export function SiteHeader() {
             {navItems.map((item) => (
               <a
                 key={item.id}
-                href={`#${item.id}`}
+                href={pathFor(item.id)}
                 onClick={(event) => {
-                  event.preventDefault()
-                  scrollToId(item.id)
+                  navigate(event, item.id)
                 }}
               >
                 {item.label}
@@ -60,11 +59,10 @@ export function SiteHeader() {
         {navItems.map((item) => (
           <a
             key={item.id}
-            href={`#${item.id}`}
+            href={pathFor(item.id)}
             onClick={(event) => {
-              event.preventDefault()
               setMenuOpen(false)
-              scrollToId(item.id)
+              navigate(event, item.id)
             }}
           >
             {item.mobileLabel}

@@ -1,6 +1,6 @@
 import { asset } from '../asset'
 import { email } from '../data'
-import { scrollToId } from '../scroll'
+import { navigate } from '../scroll'
 
 export function Hero() {
   return (
@@ -26,10 +26,9 @@ export function Hero() {
           <div className="cta-row">
             <a
               className="btn btn-primary"
-              href="#work"
+              href="/work"
               onClick={(event) => {
-                event.preventDefault()
-                scrollToId('work')
+                navigate(event, 'work')
               }}
             >
               View My Work <span className="arr" aria-hidden="true">↓</span>
