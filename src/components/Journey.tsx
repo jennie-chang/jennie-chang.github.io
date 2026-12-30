@@ -8,6 +8,9 @@ const scenes = [
   ['2026','Growth Intern','Sonia AI','I tested creator content that drew 94K+ Instagram views in 60 days.','/profile.png'],
 ]
 
+// Reserve the last part of the pinned scroll for reading the final card.
+const slideFraction = 0.76
+
 export function Journey(){
   const track=useRef<HTMLDivElement>(null)
   const [level,setLevel]=useState(0)
@@ -15,7 +18,7 @@ export function Journey(){
     const el=track.current!
     const sync=()=>{
       const span=el.offsetHeight-el.firstElementChild!.clientHeight
-      if(span>0)setLevel(Math.round(3*Math.min(1,Math.max(0,(Math.max(74,innerHeight*.1)-el.getBoundingClientRect().top)/span))))
+      if(span>0)setLevel(Math.round(3*Math.min(1,Math.max(0,(Math.max(74,innerHeight*.1)-el.getBoundingClientRect().top)/(span*slideFraction)))))
     }
     sync()
     addEventListener('scroll',sync,{passive:true})
@@ -26,7 +29,7 @@ export function Journey(){
     const el=track.current!
     const span=el.offsetHeight-el.firstElementChild!.clientHeight
     setLevel(i)
-    if(span>0)window.scrollTo({top:scrollY+el.getBoundingClientRect().top-Math.max(74,innerHeight*.1)+span*i/3,behavior:'instant'})
+    if(span>0)window.scrollTo({top:scrollY+el.getBoundingClientRect().top-Math.max(74,innerHeight*.1)+span*slideFraction*i/3,behavior:'instant'})
   }
   return <div className="journey" ref={track}>
     <div className="console" role="group" aria-label="Career stages">

@@ -9,6 +9,7 @@ export default function App(){
  const restore=()=>document.getElementById(location.pathname.split('/')[1]||'about')?.scrollIntoView({behavior:'instant'})
  const main=document.querySelector('main')!
  const line=main.querySelector('path')!
+ const pin=main.querySelector<SVGSVGElement>('.pinned-thread')!
  const sticker=main.querySelector<HTMLElement>('.rider')!
  const tag=main.querySelector<HTMLButtonElement>('footer button')!
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -20,7 +21,14 @@ export default function App(){
    frame=0
    position=Math.max(0,scrollY)
    const cruising=exit>enter && position>=enter && position<=exit
-   sticker.classList.toggle('cruising',cruising && !reduced.matches)
+   const pinned=cruising && !reduced.matches
+   sticker.classList.toggle('cruising',pinned)
+   line.style.visibility=pinned?'hidden':'visible'
+   pin.style.visibility=pinned?'visible':'hidden'
+   if(pinned){
+     const fade=Math.min(1,(position-enter)/65,(exit-position)/65)
+     pin.style.setProperty('--loop',String(fade))
+   }
    // During the pinned reel the thread advances one pixel per pixel scrolled.
    let distance=start+(length-start)*Math.min(1,position*1.05/max)
    if(exit>enter){
@@ -40,7 +48,7 @@ export default function App(){
    const cy=pt.y-(1-shrink)*85*scale
 
    const reveal=reduced.matches?1:Math.min(1,Math.max(0,(distance-length+75)/75))
-   line.style.strokeDashoffset=String(reduced.matches?0:length-distance)
+   if(!pinned) line.style.strokeDashoffset=String(reduced.matches?0:length-distance)
    sticker.style.transform=reduced.matches?'none':cruising
      ? `translate(${Math.max(94*scale,margin-Math.min(64,width*.105)-90*scale)-82.5}px,${anchor-89}px) scale(${scale})`
      : `translate(${cx-82.5}px,${cy-base-89}px) scale(${scale})`
@@ -62,6 +70,10 @@ export default function App(){
    const reel=journey.querySelector<HTMLElement>('.console')!
    const top=Math.max(74,innerHeight*.1)
    anchor=top+145
+   // Keep the endpoint in viewport coordinates while the badge deck is sticky.
+   pin.style.left=(margin-x)+'px'
+   pin.style.top=anchor+'px'
+   pin.style.setProperty('--size',String(Math.min(1,x/50)))
    enter=journey.offsetTop-anchor
    exit=journey.offsetTop+journey.offsetHeight-reel.offsetHeight-top
    if(journey.offsetHeight<=reel.offsetHeight)exit=enter
@@ -96,6 +108,10 @@ export default function App(){
  },[])
  return <main id="about">
  <svg className="thread" aria-hidden="true"><path /></svg>
+ <svg className="pinned-thread" aria-hidden="true">
+   <path d="M0 -3000 V0"/>
+   <path className="curl" d="M0 0 C0 42 38 30 30 10 C22 -8 -2 16 1 49"/>
+ </svg>
  <nav>{navItems.map(n=><a key={n.id} href={pathFor(n.id)} onClick={e=>navigate(e,n.id)}>{n.label}</a>)}</nav>
  <header>
  <div className="sticker-space"><div className="rider"><div className="portrait"><img src="/profile.png" alt="Jennie Chang" draggable="false"/></div></div></div>
