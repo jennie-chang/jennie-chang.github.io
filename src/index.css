@@ -1,3 +1,4 @@
+:root{color-scheme:only light;background:#faf8f1}
 body{margin:0;background:#faf8f1;color:#24211e;font:18px/1.5 Inter,sans-serif;--red:#da4934}
 main{width:min(78%,600px);margin:auto;position:relative;padding-bottom:36px}
 main>nav{position:sticky;top:0;z-index:5;background:linear-gradient(#faf8f1 70%,transparent);display:flex;justify-content:flex-end;gap:5%;padding:19px 0 30px;font-size:15px}
@@ -63,3 +64,8 @@ section{scroll-margin-top:64px}
 .missing a+a{margin-left:26px}
 @media(max-width:650px){.digits .rider{zoom:.55}}
 @media(prefers-reduced-motion:no-preference){.digits .rider:focus-visible .portrait{animation:wiggle .56s ease-in-out infinite}}
+
+header .rider.cruising{position:fixed;top:0;left:0;cursor:default}
+header .rider.cruising .portrait{animation:none;transform:rotate(-7deg)}
+.sticker-space{height:178px;position:relative}
+#work{padding-top:16px}

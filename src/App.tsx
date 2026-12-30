@@ -20,7 +20,7 @@ export default function App(){
    frame=0
    position=Math.max(0,scrollY)
    const cruising=exit>enter && position>=enter && position<=exit
-   sticker.classList.toggle('cruising',cruising)
+   sticker.classList.toggle('cruising',cruising && !reduced.matches)
    // During the pinned reel the thread advances one pixel per pixel scrolled.
    let distance=start+(length-start)*Math.min(1,position*1.05/max)
    if(exit>enter){
@@ -41,7 +41,9 @@ export default function App(){
 
    const reveal=reduced.matches?1:Math.min(1,Math.max(0,(distance-length+75)/75))
    line.style.strokeDashoffset=String(reduced.matches?0:length-distance)
-   sticker.style.transform=reduced.matches?'none':`translate(${cx-82.5}px,${cy-base-89}px) scale(${scale})`
+   sticker.style.transform=reduced.matches?'none':cruising
+     ? `translate(${Math.max(94*scale,margin-Math.min(64,width*.105)-90*scale)-82.5}px,${anchor-89}px) scale(${scale})`
+     : `translate(${cx-82.5}px,${cy-base-89}px) scale(${scale})`
    sticker.style.opacity=String(reduced.matches?1:1-reveal)
    tag.style.setProperty('--drop',String(reveal))
    tag.style.visibility=reveal>0?'visible':'hidden'
@@ -51,7 +53,7 @@ export default function App(){
    margin=main.getBoundingClientRect().left
    width=main.clientWidth
    max=Math.max(1,document.documentElement.scrollHeight-innerHeight)
-   base=main.querySelector('header')!.offsetTop+sticker.offsetTop
+   base=main.querySelector('header')!.offsetTop+main.querySelector<HTMLElement>('.sticker-space')!.offsetTop
    points=[]
    const y=main.querySelector('header')!.offsetTop+135
    end=main.querySelector('footer')!.offsetTop
@@ -96,7 +98,7 @@ export default function App(){
  <svg className="thread" aria-hidden="true"><path /></svg>
  <nav>{navItems.map(n=><a key={n.id} href={pathFor(n.id)} onClick={e=>navigate(e,n.id)}>{n.label}</a>)}</nav>
  <header>
- <div className="rider"><div className="portrait"><img src="/profile.png" alt="Jennie Chang" draggable="false"/></div></div>
+ <div className="sticker-space"><div className="rider"><div className="portrait"><img src="/profile.png" alt="Jennie Chang" draggable="false"/></div></div></div>
  <h1>Hi, I’m Jennie<span>.</span></h1>
  <p>I’m a former TV reporter turned marketing analyst in Los Angeles.</p>
  <p>I used to ask what makes someone stop and watch. Now I study what makes them click, sign up, and come back.</p>
