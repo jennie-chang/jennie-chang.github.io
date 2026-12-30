@@ -33,3 +33,26 @@ export function InstagramIcon() {
     </svg>
   )
 }
+
+const stickers = {
+  website: GlobeIcon,
+  linkedin: LinkedInIcon,
+  instagram: SoniaInstagramIcon,
+  email: () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3">
+      <rect x="2" y="4" width="20" height="16" rx="3" />
+      <path d="m3 6 9 7 9-7" />
+    </svg>
+  ),
+  youtube: () => (
+    <svg viewBox="0 0 24 24">
+      <rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor" />
+      <path d="M10 8v8l7-4z" fill="white" />
+    </svg>
+  ),
+}
+
+export function ActionSticker({ icon }: { icon: keyof typeof stickers }) {
+  const Icon = stickers[icon]
+  return <i aria-hidden="true" className={`mark sticker-${icon}`}><Icon /></i>
+}

@@ -1,3 +1,4 @@
+import { ActionSticker } from './components/Icons'
 import { Journey } from "./components/Journey"
 import { Footer } from './components/Footer'
 import { useLayoutEffect } from 'react'
@@ -141,12 +142,19 @@ export default function App(){
  <summary><div><b><img className="mark" src={`/marks/${w.mark}.png`} alt=""/>{w.company}</b><small>{w.role}</small></div><time>{w.date}</time></summary>
  <div className="work-panel"><ul>{w.bullets.map(t=><li key={t}>{t}</li>)}</ul>
  <div className="actions work-actions">
- {(w.action==='sonia'?[{label:'Website',href:'https://soniahealth.com'},{label:'Instagram',href:'https://www.instagram.com/talktosonia/'}]:w.action==='media'?[{label:w.cta,href:w.href}]:w.links).map(l=><a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label} <span aria-hidden="true">↗</span></a>)}
+ {(w.action==='sonia' ? [
+   {label:'Website',href:'https://soniahealth.com',icon:'website' as const},
+   {label:'Instagram',href:'https://www.instagram.com/talktosonia/',icon:'instagram' as const},
+ ] : w.action==='media' ? [{label:w.cta,href:w.href,icon:'youtube' as const}] : w.links).map(l=>
+   <a key={l.href} href={l.href} target="_blank" rel="noreferrer">
+     <ActionSticker icon={l.icon}/>{l.label} <span aria-hidden="true">↗</span>
+   </a>
+ )}
  </div></div></details>)}</div></section>
  <section id="projects"><h2>Selected projects</h2>{projectGroups.flatMap(g=>g.projects).map(p=><a className="project" key={p.title} href={p.href} target="_blank" rel="noreferrer"><div><b><img className="mark" src={`/marks/${p.mark}.png`} alt=""/>{p.title}</b><small>{p.description}</small></div>↗</a>)}</section>
  <section id="contact"><h2>Let’s talk<span>.</span></h2><div className="actions contact-actions">
-   <a href={'mailto:'+email}>Email me <span aria-hidden="true">↗</span></a>
-   <a href="https://www.linkedin.com/in/jennie-chang1/">LinkedIn <span aria-hidden="true">↗</span></a>
+   <a href={'mailto:'+email}><ActionSticker icon="email"/>Email me <span aria-hidden="true">↗</span></a>
+   <a href="https://www.linkedin.com/in/jennie-chang1/"><ActionSticker icon="linkedin"/>LinkedIn <span aria-hidden="true">↗</span></a>
  </div></section>
  <Footer />
  </main>
