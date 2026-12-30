@@ -38,7 +38,7 @@ export function Footer(){
       void e.currentTarget.offsetWidth
       e.currentTarget.classList.add('swing')
     }}>
-    <span className="pass"><img src="/profile.png" alt="" draggable="false"/><span className="pass-copy"><strong>Jennie Chang</strong>Los Angeles, CA</span></span>
+    <span className="pass"><img src="/profile.jpg" alt="" draggable="false"/><span className="pass-copy"><strong>Jennie Chang</strong>Los Angeles, CA</span></span>
    </button>
  </div><Signature /></footer>
 }

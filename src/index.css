@@ -27,9 +27,9 @@ time{margin-left:auto;font-size:13px}
 small{display:block;color:#625e58;margin-top:4px}
 details,.project{border-bottom:1px solid #dedad2}
 li{font-size:16px;margin-bottom:12px}
-details a,#contact a{display:inline-block;margin:0 18px 22px 0}
-@media(max-width:650px){main{margin-left:15%}main>nav{justify-content:space-between;font-size:13px}time{max-width:90px;font-size:11px}summary{gap:6px}body{font-size:16px}}
-.portrait img{object-fit:fill;object-position:center;box-sizing:border-box;padding:178px 0 0;background:url(/profile.png) center 21%/160% auto no-repeat}
+details a{display:inline-block;margin:0 18px 22px 0}
+@media(max-width:650px){main{margin-left:15%}main>nav{gap:clamp(10px,3.6vw,18px);font-size:13px}main>nav a{padding:12px 0;margin:-12px 0}time{max-width:90px;font-size:11px}summary{gap:6px}body{font-size:16px}}
+.portrait img{object-fit:fill;object-position:center;box-sizing:border-box;padding:178px 0 0;background:url(/profile.jpg) center 21%/160% auto no-repeat}
 
 .thread{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
 .rider{width:165px;height:178px;position:relative;z-index:2;touch-action:pan-y;will-change:transform;cursor:grab}
@@ -71,3 +71,10 @@ header .rider.cruising .portrait{animation:none;transform:rotate(-7deg)}
 #work{padding-top:16px}
 
 .sticker-space .portrait:not(.ready){visibility:hidden}
+
+.contact-actions{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:18px}
+.contact-actions a{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:50px;padding:0 23px;border-radius:30px;border:1.5px solid currentColor;font-size:16px;font-weight:600;text-decoration:none;transition:background .18s,color .18s}
+.contact-actions a:first-child{background:#bd3826;border-color:#bd3826;color:#fff}
+.contact-actions span{color:inherit;font-size:20px}
+.contact-actions a:is(:hover,:focus-visible){background:#24211e;color:#fff;border-color:#24211e}
+@media(max-width:520px){.contact-actions{gap:8px}.contact-actions a{flex:1;gap:7px;font-size:14px;padding:0 9px;white-space:nowrap}}

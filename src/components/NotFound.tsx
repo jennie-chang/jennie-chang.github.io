@@ -3,7 +3,7 @@ export function NotFound() {
     <div className="digits" aria-label="404">
       4
       <a href="/" className="rider" aria-label="Back to Jennie’s homepage">
-        <div className="portrait"><img src="/profile.png" alt="" draggable="false"/></div>
+        <div className="portrait"><img src="/profile.jpg" alt="" draggable="false"/></div>
       </a>
       4
       <svg viewBox="0 0 500 80" aria-hidden="true">
