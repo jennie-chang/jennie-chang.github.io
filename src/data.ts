@@ -29,8 +29,6 @@ export type WorkItem =
     })
   | (WorkBase & {
       action: 'media'
-      image: string
-      imageAlt: string
       ariaLabel: string
       href: string
       cta: string
@@ -99,8 +97,6 @@ export const work: WorkItem[] = [
       'Compared 186 branches in Power BI and presented opportunities to grow fee revenue to the CEO.',
       'Produced and hosted a podcast answering customers’ banking questions. Episodes averaged 45K views on YouTube.',
     ],
-    image: 'images/hua-nan-podcast.jpg',
-    imageAlt: 'Hua Nan Bank Podcast',
     ariaLabel: 'Hua Nan Bank podcast',
     href: 'https://www.youtube.com/watch?v=_-GCjdsZFXQ&t=92s',
     cta: 'View Podcast',
@@ -116,8 +112,6 @@ export const work: WorkItem[] = [
       'Used Google Analytics and search trends to choose stories and adjust publishing times, increasing engagement by 50%.',
       'Built an AI tool to monitor international tech markets and flag breaking stories for the newsroom.',
     ],
-    image: 'images/eastern-broadcasting.jpg',
-    imageAlt: 'Eastern Broadcasting Co TV Clip',
     ariaLabel: 'Eastern Broadcasting news clip',
     href: 'https://youtube.com/playlist?list=PLn-5AXjKVhYbgSlM5RlC2W45BCBl5dRUH&si=yZ7HTF6fLKmsKM5a',
     cta: 'View My Work',
@@ -126,9 +120,6 @@ export const work: WorkItem[] = [
 
 export type Project = {
   mark: string
-  image: string
-  alt: string
-  imageClass?: string
   title: string
   description: string
   href: string
@@ -140,9 +131,6 @@ export const projectGroups: { label: string; projects: Project[] }[] = [
     projects: [
       {
         mark: 'chatgpt',
-        image: 'images/chatgpt.jpg',
-        alt: 'ChatGPT',
-        imageClass: 'proj-card-img--white',
         title: 'ChatGPT — Customer Loyalty & Subscription Behavior Analysis',
         description:
           'Designed surveys and interviewed current and former subscribers to learn why different generations keep or cancel AI subscriptions.',
@@ -150,9 +138,6 @@ export const projectGroups: { label: string; projects: Project[] }[] = [
       },
       {
         mark: 'nvidia',
-        image: 'images/nvidia.jpg',
-        alt: 'NVIDIA',
-        imageClass: 'proj-card-img--white',
         title: 'NVIDIA — Integrated Marketing Plan',
         description:
           'Compared GPU profitability and customer needs to recommend sales channels and a five-year product roadmap.',
@@ -160,9 +145,6 @@ export const projectGroups: { label: string; projects: Project[] }[] = [
       },
       {
         mark: 'amazon',
-        image: 'images/amazon.jpg',
-        alt: 'Amazon',
-        imageClass: 'proj-card-img--white',
         title: 'Amazon — UX Research & Design',
         description:
           'Interviewed international shoppers and tested checkout prototypes to clarify shipping fees and membership benefits.',
@@ -175,8 +157,6 @@ export const projectGroups: { label: string; projects: Project[] }[] = [
     projects: [
       {
         mark: 'unwell',
-        image: 'images/unwell.jpg',
-        alt: 'Unwell',
         title: 'Unwell — GTM Strategy',
         description:
           'Mapped a 12-month launch from TikTok discovery to retail purchase, with a proposed budget for creators, social ads and email.',
@@ -184,9 +164,6 @@ export const projectGroups: { label: string; projects: Project[] }[] = [
       },
       {
         mark: 'usc',
-        image: 'images/usc.jpg',
-        alt: 'USC Marshall Presidential Dashboard',
-        imageClass: 'proj-card-img--usc',
         title: 'USC — Social Media Influencer Strategy',
         description:
           'Built a Python and R dashboard to compare topics, posting times and formats across six years of presidential social media posts.',
