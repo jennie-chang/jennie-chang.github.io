@@ -1,7 +1,7 @@
 .journey{height:calc(540px + clamp(460px,70svh,710px));margin-top:24px}
 .console{position:sticky;top:max(74px,10vh);text-align:center}
 .console button{cursor:pointer;color:inherit;border:none;font:inherit}
-.reel{height:398px;position:relative;overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 17% 83%,transparent)}
+.reel{height:398px;position:relative;overflow:clip;mask-image:linear-gradient(90deg,transparent,black 17% 83%,transparent)}
 .console .pass{
   transform:translateX(calc(var(--offset) + var(--drag,0px))) rotate(-3deg);
   position:absolute;top:62px;left:50%;padding:0;
