@@ -1,3 +1,4 @@
+import { ExternalArrow } from './Icons'
 export function NotFound() {
   return <main className="missing">
     <div className="digits" aria-label="404">
@@ -11,6 +12,6 @@ export function NotFound() {
       </svg>
     </div>
     <h1>This page slipped away<span>.</span></h1>
-    <div><a href="/">Back home</a><a href="/#project">View projects ↗</a></div>
+    <div><a href="/">Back home</a><a href="/#project">View projects <ExternalArrow/></a></div>
   </main>
 }

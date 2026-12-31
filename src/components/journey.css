@@ -3,13 +3,14 @@
 .console button{cursor:pointer;color:inherit;border:none;font:inherit}
 .reel{height:398px;position:relative;overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 17% 83%,transparent)}
 .console .pass{
+  transform:translateX(calc(var(--offset) + var(--drag,0px))) rotate(-3deg);
   position:absolute;top:62px;left:50%;padding:0;
   width:min(210px,60vw);height:316px;border-radius:17px;
   background:#322d2b;box-shadow:0 12px 20px #39240b26;
   transition:transform .36s ease-in-out,opacity .35s;opacity:.23
 }
 .pass[aria-pressed=true]{opacity:1}
-.pass img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.pass img:not(.mark){display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .pass img[src$="podcast-host.jpg"]{position:absolute;inset:0;height:75%;object-position:33% center;border-radius:17px 17px 0 0}
 .pass img[src$="sonia-team.jpg"]{position:absolute;inset:0;height:75%;object-position:55% bottom;border-radius:17px 17px 0 0}
 .pass:before,.pass:after{content:"";position:absolute;left:50%;transform:translateX(-50%)}
@@ -29,4 +30,56 @@
   position:fixed;left:var(--fixed-x);top:var(--fixed-y);visibility:hidden;pointer-events:none;
   width:1px;height:1px;overflow:visible;fill:none;
   stroke:var(--red);stroke-width:3;stroke-linecap:round;
+}
+
+@media(max-width:650px),(pointer:coarse){
+  .journey{height:auto}
+  .console{position:relative;top:auto}
+  .reel{
+    --card:min(210px,60vw);
+    display:flex;gap:20px;padding-inline:calc((100% - var(--card))/2);
+    overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+    scrollbar-width:none;mask-image:linear-gradient(90deg,transparent,black 10% 90%,transparent)
+  }
+  .reel::-webkit-scrollbar{display:none}
+  .console .pass{
+    position:relative;left:auto;flex:0 0 var(--card);transform:rotate(-3deg);
+    scroll-snap-align:center;scroll-snap-stop:always;transition:opacity .2s
+  }
+  .console p{height:auto;min-height:84px}
+}
+
+.reel{user-select:none;-webkit-user-select:none}
+@media(any-pointer:fine){
+  .reel,.reel .pass{cursor:grab}
+  .reel.dragging,.reel.dragging .pass{cursor:grabbing;transition:none;scroll-snap-type:none}
+}
+
+.pass[data-brand="ebc"]{--badge:#ffcf36;--ink:#292117}
+.pass[data-brand="hncb"]{--badge:#c31f38}
+.pass[data-brand="usc"]{--badge:#870d27;--ink:#ffda68}
+.pass[data-brand="sonia"]{--badge:#cef59c;--ink:#143d32}
+.pass[data-brand="cribl"]{--badge:#23cecf;--ink:#06363e;background:#302e31}
+.reel .pass-copy{background:var(--badge);color:var(--ink,white);backdrop-filter:none}
+.reel .pass-copy strong{color:inherit;margin-bottom:6px}
+.reel .pass-copy .mark{font-size:15px;margin-right:7px;vertical-align:-.2em;pointer-events:none}
+.reel [data-brand="cribl"] img:not(.mark){
+  position:absolute;inset:0;width:100%;height:220px;object-fit:cover;
+  border-radius:17px 17px 0 0
+}
+.reel [data-brand="cribl"] .pass-copy{padding:10px 12px;height:76px;box-sizing:content-box}
+.reel [data-brand="cribl"] strong{font-size:18px;line-height:1.3}
+
+.reel [data-brand="ebc"] img:not(.mark){object-position:40% center}
+.server-label{
+  position:absolute;top:32px;right:7%;padding:4px 8px;
+  color:var(--ink);background:var(--badge);border-radius:5px;
+  font:800 13px/1.2 Inter,sans-serif;letter-spacing:-.03em;
+  white-space:nowrap;pointer-events:none;transform:rotate(5deg);
+  box-shadow:0 1px 4px #0005
+}
+.server-label svg{
+  position:absolute;top:100%;left:18%;width:34px;
+  fill:none;stroke:var(--badge);stroke-width:2.6;stroke-linecap:round;
+  stroke-linejoin:round;filter:drop-shadow(0 1px 1px #000a)
 }

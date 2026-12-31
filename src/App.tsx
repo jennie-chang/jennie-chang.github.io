@@ -1,4 +1,6 @@
-import { ActionSticker } from './components/Icons'
+import { LogoSticker } from './components/LogoSticker'
+import { Metric } from './components/Metric'
+import { ExternalArrow, ActionSticker } from './components/Icons'
 import { Journey } from "./components/Journey"
 import { Footer } from './components/Footer'
 import { useLayoutEffect, useState } from 'react'
@@ -126,9 +128,8 @@ export default function App(){
  <header>
  <div className="sticker-space"><div className="rider"><div className="portrait"><img src="/profile.jpg" alt="Jennie Chang" fetchPriority="high" draggable="false"/></div></div></div>
  <h1>Hi, I’m Jennie<span>.</span></h1>
- <p>I’m a former TV reporter turned marketing analyst in Los Angeles.</p>
- <p>I used to ask what makes someone stop and watch. Now I study what makes them click, sign up, and come back.</p>
- <p>I’m studying marketing analytics at <b className="school"><img className="mark" src="/marks/usc.png" alt=""/>USC Marshall</b>.</p>
+ <p>TV reporter turned marketing analyst in Los Angeles. I study why people sign up and what brings them back.</p>
+ <p>MS in Marketing (Analytics) from <b className="school"><img className="mark" src="/marks/usc.png" alt=""/>USC Marshall</b></p>
  </header>
  <Journey />
  <section id="work"><h2>Where I’ve worked</h2>
@@ -148,22 +149,22 @@ export default function App(){
        event.currentTarget.querySelector('summary')?.focus()
      }
    }}>
- <summary><div><b><img className="mark" src={`/marks/${w.mark}.png`} alt=""/>{w.company}</b><small>{w.role}</small></div><time>{w.date}</time></summary>
- <div className="work-panel"><ul>{w.bullets.map(t=><li key={t}>{t}</li>)}</ul>
- <div className="actions work-actions">
+ <summary><div><b><LogoSticker mark={w.mark}/>{w.company}</b><small>{w.role}</small></div><time>{w.date.replaceAll(' ', '\u00a0').replace('–\u00a0', '– ')}</time></summary>
+ <div className="work-panel"><ul>{w.bullets.map(t=><li key={t}><Metric text={t}/></li>)}</ul>
+ {(w.action!=='links' || w.links.length>0) && <div className="actions work-actions">
  {(w.action==='sonia' ? [
-   {label:'Website',href:'https://soniahealth.com',icon:'website' as const},
    {label:'Instagram',href:'https://www.instagram.com/talktosonia/',icon:'instagram' as const},
+   {label:'Website',href:'https://soniahealth.com',icon:'website' as const},
  ] : w.action==='media' ? [{label:w.cta,href:w.href,icon:'youtube' as const}] : w.links).map(l=>
-   <a key={l.href} href={l.href} target="_blank" rel="noreferrer">
-     <ActionSticker icon={l.icon}/>{l.label} <span aria-hidden="true">↗</span>
+   <a className={l.icon} key={l.href} href={l.href} target="_blank" rel="noreferrer">
+     {l.icon==='website' ? <LogoSticker mark={w.mark}/> : <ActionSticker icon={l.icon}/>}{l.label} <ExternalArrow/>
    </a>
  )}
- </div></div></details>)}</div></section>
- <section id="project"><h2>Selected projects</h2>{projectGroups.flatMap(g=>g.projects).map(p=><a className="project" key={p.title} href={p.href} target="_blank" rel="noreferrer"><div><b><img className="mark" src={`/marks/${p.mark}.png`} alt=""/>{p.title}</b><small>{p.description}</small></div>↗</a>)}</section>
+ </div>}</div></details>)}</div></section>
+ <section id="project"><h2>Selected projects</h2>{projectGroups.flatMap(g=>g.projects).map(p=><a className="project" key={p.title} href={p.href} target="_blank" rel="noreferrer"><div><b><img className="mark" src={`/marks/${p.mark}.png`} alt=""/>{p.title}</b><small><Metric text={p.description}/></small></div><ExternalArrow/></a>)}</section>
  <section id="contact"><h2>Let’s talk<span>.</span></h2><div className="actions contact-actions">
-   <a href={'mailto:'+email}><ActionSticker icon="email"/>Email me <span aria-hidden="true">↗</span></a>
-   <a href="https://www.linkedin.com/in/jennie-chang1/"><ActionSticker icon="linkedin"/>LinkedIn <span aria-hidden="true">↗</span></a>
+   <a href={'mailto:'+email}><ActionSticker icon="email"/>Email me <ExternalArrow/></a>
+   <a className="linkedin" href="https://www.linkedin.com/in/jennie-chang1/"><ActionSticker icon="linkedin"/>LinkedIn <ExternalArrow/></a>
  </div></section>
  <Footer />
  </main>

@@ -1,6 +1,6 @@
 import { asset } from '../asset'
 import { work, type WorkItem } from '../data'
-import { GlobeIcon, InstagramIcon, LinkedInIcon, SoniaInstagramIcon } from './Icons'
+import { ExternalArrow, GlobeIcon, InstagramIcon, LinkedInIcon, SoniaInstagramIcon } from './Icons'
 
 function WorkCopy({ item }: { item: WorkItem }) {
   return (
@@ -32,7 +32,7 @@ function WorkAction({ item }: { item: WorkItem }) {
           aria-label="Sonia AI official website (opens in a new tab)"
         >
           <GlobeIcon />
-          Official Website <span aria-hidden="true">↗</span>
+          Official Website <ExternalArrow/>
         </a>
         <a
           href="https://www.instagram.com/talktosonia/"
@@ -41,7 +41,7 @@ function WorkAction({ item }: { item: WorkItem }) {
           aria-label="Sonia AI Instagram (opens in a new tab)"
         >
           <SoniaInstagramIcon />
-          Instagram <span aria-hidden="true">↗</span>
+          Instagram <ExternalArrow/>
         </a>
       </nav>
     )
@@ -67,7 +67,7 @@ function WorkAction({ item }: { item: WorkItem }) {
         <div className="work-thumb-play">▶</div>
       </div>
       <a href={item.href} target="_blank" rel="noopener" className="btn-link work-media-btn">
-        {item.cta} <span aria-hidden="true">↗</span>
+        {item.cta} <ExternalArrow/>
       </a>
     </div>
   )

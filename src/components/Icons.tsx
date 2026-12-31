@@ -56,3 +56,11 @@ export function ActionSticker({ icon }: { icon: keyof typeof stickers }) {
   const Icon = stickers[icon]
   return <i aria-hidden="true" className={`mark sticker-${icon}`}><Icon /></i>
 }
+
+export function ExternalArrow() {
+  return (
+    <svg className="external-arrow" aria-hidden="true" width="1em" height="1em" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <path d="M2.5 15.5 15.5 2.5M9 2.5h6.5V9" />
+    </svg>
+  )
+}

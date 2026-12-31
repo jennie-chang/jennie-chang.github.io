@@ -37,17 +37,29 @@ export type WorkItem =
 
 export const work: WorkItem[] = [
   {
+    action: 'links',
+    links: [],
+    mark: 'cribl',
+    company: 'Cribl',
+    role: 'Customer Advocacy Intern',
+    date: 'Oct 2026 – Dec 2026',
+    bullets: [
+      'Launched a Glean AI agent that finds customer stories, quotes and videos in 20–50 seconds and shows how teams can use them.',
+      'Combined four sources into a searchable library of 587 customer quotes for sales and marketing.',
+      'Built a Claude workflow to extract quotes from transcripts, emails and slides, flag duplicates and route entries for review.',
+    ],
+  },
+  {
     id: 'sonia-experience',
     action: 'sonia',
     mark: 'sonia',
     company: 'Sonia AI (Y Combinator W24)',
     role: 'Growth Intern',
-    date: 'June 2026 – August 2026',
+    date: 'Jun 2026 – Aug 2026',
     bullets: [
-      'Synthesized user feedback through an AI-assisted workflow to identify recurring pain points, retention drivers, and growth opportunities, translating insights into product prioritization and go-to-market recommendations.',
-      'Optimized lifecycle engagement through AI-powered behavioral triggers and customer segmentation, increasing email click-through rate by 13% and identifying opportunities to improve activation and retention.',
-      'Analyzed acquisition channels, funnel conversion, CAC, and LTV signals using GA4 and growth data to identify conversion bottlenecks and inform budget allocation and growth strategy.',
-      'Scaled creator-led acquisition through content experimentation and paid boosting, generating 94K+ Instagram views and 32K unique viewers in 60 days, with 90.6% of views coming from non-followers.',
+      'Tested a plain-text note from the founder against a designed onboarding email. The note drew 38% more replies.',
+      'Coordinated outreach to TikTok and Instagram creators. The affiliate program generated 31 organic posts.',
+      'Used app activity and subscription status to tailor emails in Customer.io. Testing copy by audience raised click-through rates by 13%.',
     ],
   },
   {
@@ -55,22 +67,22 @@ export const work: WorkItem[] = [
     mark: 'usc',
     company: 'USC Marshall',
     role: 'Marketing Analyst',
-    date: 'Sep 2025 – Present',
+    date: 'Sep 2025 – Dec 2026',
     bullets: [
-      'Grew Instagram reach by 254% and LinkedIn impressions by 410% by using performance insights to guide content strategy, posting cadence, and storytelling angles.',
-      'Supported prospective student engagement by building email drip campaigns aligned with the admissions journey and audience needs.',
-      'Created cross-channel content tracking to optimize messaging across social, email, and digital platforms.',
+      'Created Summer Internship Spotlight, a series featuring 12 students that earned 64K+ views.',
+      'Tripled average views per post across Instagram and LinkedIn with stories about students, alumni and industry events.',
+      'Tracked performance across both channels. Views grew 268% while publishing volume rose 10%.',
     ],
     links: [
-      {
-        href: 'https://www.linkedin.com/company/usc-marshall-master-of-science-in-marketing/',
-        label: 'LinkedIn',
-        icon: 'linkedin',
-      },
       {
         href: 'https://www.instagram.com/reel/DSBxVcHAHtC/?igsh=NTc4MTIwNjQ2YQ==',
         label: 'Instagram',
         icon: 'instagram',
+      },
+      {
+        href: 'https://www.linkedin.com/company/usc-marshall-master-of-science-in-marketing/',
+        label: 'LinkedIn',
+        icon: 'linkedin',
       },
     ],
   },
@@ -78,12 +90,12 @@ export const work: WorkItem[] = [
     action: 'media',
     mark: 'hncb',
     company: 'Hua Nan Bank',
-    role: 'CRM Strategy & Podcast Host',
+    role: 'Client Relationship Specialist & Podcast Host',
     date: 'Sep 2024 – Jul 2025',
     bullets: [
-      'Improved campaign conversion performance by 43% by developing SQL-based customer segmentation and targeted CRM strategies.',
-      'Turned customer insights into CRM campaigns and branded content that connected financial products with audience needs.',
-      "Hosted the bank's annual podcast, averaging 45K views per episode, by translating financial topics into accessible stories.",
+      'Used SQL to group corporate clients and tailor offers and outreach channels. Campaign conversion rose 43%.',
+      'Compared 186 branches in Power BI and presented opportunities to grow fee revenue to the CEO.',
+      'Produced and hosted a podcast answering customers’ banking questions. Episodes averaged 45K views on YouTube.',
     ],
     image: 'images/hua-nan-podcast.jpg',
     imageAlt: 'Hua Nan Bank Podcast',
@@ -98,9 +110,9 @@ export const work: WorkItem[] = [
     role: 'TV Reporter & Anchor',
     date: 'Jul 2022 – Jul 2024',
     bullets: [
-      'Delivered live financial and market news to 210K+ viewers by translating complex business topics into clear, audience-friendly stories.',
-      'Interviewed business leaders and C-suite executives across finance, technology, and business to uncover timely industry insights.',
-      'Built an AI-powered news monitoring workflow to identify fast-moving trends and support real-time reporting decisions.',
+      'Anchored live financial news for 210K+ viewers, explaining how global events moved markets.',
+      'Used Google Analytics and search trends to choose stories and adjust publishing times, increasing engagement by 50%.',
+      'Built an AI tool to monitor international tech markets and flag breaking stories for the newsroom.',
     ],
     image: 'images/eastern-broadcasting.jpg',
     imageAlt: 'Eastern Broadcasting Co TV Clip',
@@ -131,8 +143,8 @@ export const projectGroups: { label: string; projects: Project[] }[] = [
         imageClass: 'proj-card-img--white',
         title: 'ChatGPT — Customer Loyalty & Subscription Behavior Analysis',
         description:
-          'Designed surveys and focus groups to explore why different generations keep or cancel AI subscriptions.',
-        href: 'https://drive.google.com/file/d/1J-k5lgfbHvhb-cCuS-oXKmxgTTwUmICY/view?usp=sharing',
+          'Designed surveys and interviewed current and former subscribers to learn why different generations keep or cancel AI subscriptions.',
+        href: '/projects/chatgpt-customer-loyalty-and-subscription-behavior-analysis.pdf',
       },
       {
         mark: 'nvidia',
@@ -141,8 +153,8 @@ export const projectGroups: { label: string; projects: Project[] }[] = [
         imageClass: 'proj-card-img--white',
         title: 'NVIDIA — Integrated Marketing Plan',
         description:
-          'Used supply chain risks, marketing metrics, and product profitability to recommend how NVIDIA should position its GPUs.',
-        href: 'https://drive.google.com/file/d/1BSr3DFrlnaNbDKIA5Gq_NCSYLkAL2Vta/view?usp=sharing',
+          'Compared GPU profitability and customer needs to recommend sales channels and a five-year product roadmap.',
+        href: '/projects/nvidia-integrated-marketing-plan.pdf',
       },
       {
         mark: 'amazon',
@@ -151,8 +163,8 @@ export const projectGroups: { label: string; projects: Project[] }[] = [
         imageClass: 'proj-card-img--white',
         title: 'Amazon — UX Research & Design',
         description:
-          'Turned interviews and surveys into Figma and Canva wireframes for product discovery, checkout, and international delivery.',
-        href: 'https://drive.google.com/file/d/1KLoCiJRojKa7AU94XJsgMSGwK66XNUIl/view?usp=sharing',
+          'Interviewed international shoppers and tested checkout prototypes to clarify shipping fees and membership benefits.',
+        href: '/projects/amazon-ux-research-and-design.pdf',
       },
     ],
   },
@@ -165,18 +177,18 @@ export const projectGroups: { label: string; projects: Project[] }[] = [
         alt: 'Unwell',
         title: 'Unwell — GTM Strategy',
         description:
-          'Planned a $100K media budget for a launch combining creator partnerships and community stories.',
-        href: 'https://drive.google.com/file/d/1NJ1XdJiLb0HEAWQ5WdNtgJs6Vr_k_7Wu/view?usp=sharing',
+          'Mapped a 12-month launch from TikTok discovery to retail purchase, with a proposed budget for creators, social ads and email.',
+        href: '/projects/unwell-gtm-strategy.pdf',
       },
       {
         mark: 'usc',
         image: 'images/usc.jpg',
         alt: 'USC Marshall Presidential Dashboard',
         imageClass: 'proj-card-img--usc',
-        title: 'Social Media Influencer Strategy',
+        title: 'USC — Social Media Influencer Strategy',
         description:
-          'Built a dashboard in Python and R to compare posting frequency and engagement across six years of presidential social media data.',
-        href: 'https://drive.google.com/file/d/1F8OIUPnpUCyrOXRpKaKPphgz8h-ur0Ru/view?usp=sharing',
+          'Built a Python and R dashboard to compare topics, posting times and formats across six years of presidential social media posts.',
+        href: '/projects/usc-social-media-influencer-strategy.pdf',
       },
     ],
   },
