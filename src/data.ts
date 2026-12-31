@@ -12,6 +12,7 @@ export type LinkIcon = 'linkedin' | 'instagram'
 type WorkBase = {
   mark: string
   company: string
+  qualifier?: string
   role: string
   date: string
   bullets: string[]
@@ -53,7 +54,8 @@ export const work: WorkItem[] = [
     id: 'sonia-experience',
     action: 'sonia',
     mark: 'sonia',
-    company: 'Sonia AI (Y Combinator W24)',
+    company: 'Sonia AI',
+    qualifier: '(Y Combinator W24)',
     role: 'Growth Intern',
     date: 'Jun 2026 – Aug 2026',
     bullets: [

@@ -149,7 +149,7 @@ export default function App(){
        event.currentTarget.querySelector('summary')?.focus()
      }
    }}>
- <summary><div><b><LogoSticker mark={w.mark}/>{w.company}</b><small>{w.role}</small></div><time>{w.date.replaceAll(' ', '\u00a0').replace('–\u00a0', '– ')}</time></summary>
+ <summary><div><b><LogoSticker mark={w.mark}/>{w.company}{w.qualifier && <span className="company-qualifier"> {w.qualifier}</span>}</b><small>{w.role}</small></div><time>{w.date.replaceAll(' ', '\u00a0').replace('–\u00a0', '– ')}</time></summary>
  <div className="work-panel"><ul>{w.bullets.map(t=><li key={t}><Metric text={t}/></li>)}</ul>
  {(w.action!=='links' || w.links.length>0) && <div className="actions work-actions">
  {(w.action==='sonia' ? [
