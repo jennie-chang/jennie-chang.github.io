@@ -20,6 +20,7 @@ export function Journey(){
   const reel=useRef<HTMLDivElement>(null)
   const track=useRef<HTMLDivElement>(null)
   const drag=useRef<{id:number,x:number,start:number,step:number,native:boolean,moved:boolean}|null>(null)
+  const wheel=useRef({time:0,distance:0,locked:false})
   const [level,setLevel]=useState(0)
   useEffect(()=>{
     const el=track.current!
@@ -32,6 +33,25 @@ export function Journey(){
     addEventListener('resize',sync)
     return ()=>{removeEventListener('scroll',sync);removeEventListener('resize',sync)}
   },[])
+  function slideOnWheel(e:React.WheelEvent<HTMLDivElement>){
+    // Let vertical gestures drive the page and its sticky timeline.
+    if(e.ctrlKey || getComputedStyle(e.currentTarget).overflowX==='auto') return
+    const horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY)
+    const free=track.current!.offsetHeight===track.current!.firstElementChild!.clientHeight
+    if(!horizontal && !e.shiftKey && !free) return
+    const delta=horizontal ? e.deltaX : e.deltaY
+    const gesture=wheel.current
+    if(e.timeStamp-gesture.time>160 || gesture.distance*delta<0){
+      gesture.distance=0
+      gesture.locked=false
+    }
+    gesture.time=e.timeStamp
+    gesture.distance+=delta*(e.deltaMode===0 ? 1 : 32)
+    if(gesture.locked || Math.abs(gesture.distance)<30) return
+    gesture.locked=true
+    const next=level+Math.sign(gesture.distance)
+    if(next>=0 && next<=lastIndex) jump(next)
+  }
   function startDrag(e:React.PointerEvent<HTMLDivElement>){
     if(e.pointerType!=='mouse' || e.button!==0) return
     const row=e.currentTarget
@@ -89,7 +109,7 @@ export function Journey(){
   }
   return <div className="journey" ref={track}>
     <div className="console" role="group" aria-label="Career stages">
-      <div className="reel" ref={reel}
+      <div className="reel" ref={reel} onWheel={slideOnWheel}
         onPointerDown={startDrag} onPointerMove={moveDrag}
         onPointerUp={endDrag} onPointerCancel={endDrag}
         onScroll={({currentTarget:row})=>{
