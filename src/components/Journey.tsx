@@ -17,9 +17,8 @@ const lastIndex = scenes.length - 1
 const slideFraction = 0.76
 
 export function Journey(){
-  const reel=useRef<HTMLDivElement>(null)
   const track=useRef<HTMLDivElement>(null)
-  const drag=useRef<{id:number,x:number,start:number,step:number,native:boolean,moved:boolean}|null>(null)
+  const drag=useRef<{id:number,x:number,start:number,step:number,moved:boolean}|null>(null)
   const wheel=useRef({time:0,distance:0,locked:false})
   const [level,setLevel]=useState(0)
   useEffect(()=>{
@@ -35,7 +34,7 @@ export function Journey(){
   },[])
   function slideOnWheel(e:React.WheelEvent<HTMLDivElement>){
     // Let vertical gestures drive the page and its sticky timeline.
-    if(e.ctrlKey || getComputedStyle(e.currentTarget).overflowX==='auto') return
+    if(e.ctrlKey) return
     const horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY)
     const free=track.current!.offsetHeight===track.current!.firstElementChild!.clientHeight
     if(!horizontal && !e.shiftKey && !free) return
@@ -53,11 +52,10 @@ export function Journey(){
     if(next>=0 && next<=lastIndex) jump(next)
   }
   function startDrag(e:React.PointerEvent<HTMLDivElement>){
-    if(e.pointerType!=='mouse' || e.button!==0) return
+    if(!e.isPrimary || e.button!==0) return
     const row=e.currentTarget
-    const native=getComputedStyle(row).overflowX==='auto'
-    const step=native ? (row.scrollWidth-row.clientWidth)/lastIndex : row.children[0].clientWidth*1.12
-    drag.current={id:e.pointerId,x:e.clientX,start:level,step,native,moved:false}
+    const step=row.children[0].clientWidth*1.12
+    drag.current={id:e.pointerId,x:e.clientX,start:level,step,moved:false}
     // Keep ordinary clicks on the card until the pointer actually moves.
     const target=(e.target as Element).closest('button') ?? row
     target.setPointerCapture(e.pointerId)
@@ -74,8 +72,7 @@ export function Journey(){
       row.classList.add('dragging')
     }
     const shift=Math.max((d.start-lastIndex)*d.step,Math.min(d.start*d.step,dx))
-    if(d.native) row.scrollLeft=d.start*d.step-shift
-    else row.style.setProperty('--drag',shift+'px')
+    row.style.setProperty('--drag',shift+'px')
   }
   function endDrag(e:React.PointerEvent<HTMLDivElement>){
     const d=drag.current
@@ -89,7 +86,7 @@ export function Journey(){
     const steps=e.type==='pointercancel' || Math.abs(dx)<40 ? 0 :
       Math.sign(dx)*Math.max(1,Math.round(Math.abs(dx)/d.step))
     const next=Math.max(0,Math.min(lastIndex,d.start+steps))
-    if(d.native || next!==level) jump(next)
+    if(next!==level) jump(next)
   }
   function jumpToYear(year:string){
     const next = scenes[level+1]?.[0]===year && scenes[level][0]===year
@@ -98,26 +95,14 @@ export function Journey(){
   function jump(i:number){
     const el=track.current!
     const span=el.offsetHeight-el.firstElementChild!.clientHeight
-    const row=reel.current!
-    if(getComputedStyle(row).overflowX==='auto'){
-      const left=(row.scrollWidth-row.clientWidth)*i/lastIndex
-      row.scrollTo({left,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
-      return
-    }
     setLevel(i)
     if(span>0)window.scrollTo({top:scrollY+el.getBoundingClientRect().top-Math.max(74,innerHeight*.1)+span*slideFraction*i/lastIndex,behavior:'instant'})
   }
   return <div className="journey" ref={track}>
     <div className="console" role="group" aria-label="Career stages">
-      <div className="reel" ref={reel} onWheel={slideOnWheel}
+      <div className="reel" onWheel={slideOnWheel}
         onPointerDown={startDrag} onPointerMove={moveDrag}
-        onPointerUp={endDrag} onPointerCancel={endDrag}
-        onScroll={({currentTarget:row})=>{
-        const range=row.scrollWidth-row.clientWidth
-        if(range>0 && getComputedStyle(row).overflowX==='auto'){
-          setLevel(Math.round(lastIndex*Math.min(1,Math.max(0,row.scrollLeft/range))))
-        }
-      }}>
+        onPointerUp={endDrag} onPointerCancel={endDrag}>
         {scenes.map(([,role,place,,photo,mark],i)=>
           <button key={place} className="pass" data-brand={mark} aria-label={role+' at '+place+(mark==='ebc'?', AI Server':'')} aria-pressed={i===level}
             style={{'--offset':((i-level)*112-50)+'%'} as React.CSSProperties}
