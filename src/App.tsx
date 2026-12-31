@@ -15,7 +15,8 @@ export default function App(){
  const line=main.querySelector('path')!
  const pin=main.querySelector<SVGSVGElement>('.pinned-thread')!
  const sticker=main.querySelector<HTMLElement>('.rider')!
- const tag=main.querySelector<HTMLAnchorElement>('footer .badge-link')!
+ const footer=document.querySelector('footer')!
+ const tag=footer.querySelector<HTMLAnchorElement>('.badge-link')!
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  let length=0,start=0,end=0
  let frame=0,position=scrollY,base=0,margin=0,width=0,max=1
@@ -71,7 +72,9 @@ export default function App(){
    max=Math.max(1,Math.min(document.documentElement.scrollHeight-innerHeight,center-innerHeight*.43))
    base=main.querySelector('header')!.offsetTop+main.querySelector<HTMLElement>('.sticker-space')!.offsetTop
    const y=main.querySelector('header')!.offsetTop+135
-   end=main.querySelector('footer')!.offsetTop
+   const bounds=footer.getBoundingClientRect()
+   end=bounds.top-main.getBoundingClientRect().top
+   const badgeX=bounds.left+bounds.width/2-margin
    const x=Math.min(64,main.clientWidth*.105)
    const journey=main.querySelector<HTMLElement>('.journey')!
    const reel=journey.querySelector<HTMLElement>('.console')!
@@ -96,7 +99,7 @@ export default function App(){
    start=measure.getTotalLength()
    measure.setAttribute('d',turn)
    first=measure.getTotalLength()+enter+anchor-y-105
-   line.setAttribute('d',`${turn} ${career} ${loop(document.getElementById('work')!.offsetTop+100)} ${loop(document.getElementById('project')!.offsetTop+100)} C${-x*1.6} ${end-380} ${-x*.35} ${end-280} ${-x} ${end-145} C${-x} ${end-35} ${main.clientWidth/2} ${end-125} ${main.clientWidth/2} ${end}`)
+   line.setAttribute('d',`${turn} ${career} ${loop(document.getElementById('work')!.offsetTop+100)} ${loop(document.getElementById('project')!.offsetTop+100)} C${-x*1.6} ${end-380} ${-x*.35} ${end-280} ${-x} ${end-145} C${-x} ${end-35} ${badgeX} ${end-125} ${badgeX} ${end}`)
    length=line.getTotalLength()
    line.style.strokeDasharray=String(length)
    last=first+exit-enter+curl.getTotalLength()-240
@@ -105,6 +108,7 @@ export default function App(){
  }
  const observer=new ResizeObserver(layout)
  observer.observe(main)
+ observer.observe(footer)
  sections.find(section=>section.id===location.hash.slice(1))?.scrollIntoView({behavior:'instant'})
  layout()
  const photo=sticker.querySelector('img')!
@@ -118,13 +122,14 @@ export default function App(){
  addEventListener("resize",layout)
  return ()=>{active=false;cancelAnimationFrame(frame);frame=0;observer.disconnect();removeEventListener("scroll",schedule);removeEventListener("resize",layout)}
  },[])
- return <main id="about">
+ return <>
+ <div className="site-nav"><nav>{navItems.map(n=><a key={n.id} href={'#'+n.id} aria-current={current===n.id?'location':undefined}>{n.label}</a>)}</nav></div>
+ <main id="about">
  <svg className="thread" aria-hidden="true"><path /></svg>
  <svg className="pinned-thread" aria-hidden="true">
    <path d="M0 -3000 V-240"/>
    <path className="curl"/>
  </svg>
- <nav>{navItems.map(n=><a key={n.id} href={'#'+n.id} aria-current={current===n.id?'location':undefined}>{n.label}</a>)}</nav>
  <header>
  <div className="sticker-space"><div className="rider"><div className="portrait"><img src="/profile.jpg" alt="Jennie Chang" fetchPriority="high" draggable="false"/></div></div></div>
  <h1>Hi, I’m Jennie<span>.</span></h1>
@@ -166,6 +171,7 @@ export default function App(){
    <a href={'mailto:'+email}><ActionSticker icon="email"/>Email me <ExternalArrow/></a>
    <a className="linkedin" href="https://www.linkedin.com/in/jennie-chang1/"><ActionSticker icon="linkedin"/>LinkedIn <ExternalArrow/></a>
  </div></section>
- <Footer />
  </main>
+ <Footer />
+ </>
 }

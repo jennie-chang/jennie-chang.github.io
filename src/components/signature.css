@@ -1,4 +1,4 @@
-main > footer{height:auto;flex-direction:column;align-items:center}
+footer{width:min(90%,600px);margin:115px auto 0;padding-bottom:36px;display:flex;flex-direction:column;align-items:center}
 .signature{width:100%;container-type:inline-size;margin-top:74px}
 .credits{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;border-top:1px solid #24211e40;padding:18px 0;font-size:clamp(10px,2cqw,13px);color:#665f56}
 .credits b,.credits a{color:#24211e;font-weight:600}
