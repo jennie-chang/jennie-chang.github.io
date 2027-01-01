@@ -6,7 +6,7 @@
 .portfolio article h2{font-size:clamp(24px,4vw,32px);margin:48px 0 12px;line-height:1.15}
 .portfolio article p{font-size:clamp(17px,2vw,20px);line-height:1.55;letter-spacing:-.02em}
 .portfolio article>a{font-weight:600;font-size:16px}
-.portfolio article .actions{margin-top:36px}
+.portfolio article .actions{margin-top:36px;justify-content:center}
 .portfolio article .actions a{padding:4px 22px;font-size:16px}
 .preview-pages{--spread:min(42vw,430px);width:calc(2 * var(--spread));margin:28px 0 0 calc(50% - var(--spread))}
 .preview-pages figure{margin:0 0 32px}
