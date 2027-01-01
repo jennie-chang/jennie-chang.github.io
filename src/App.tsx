@@ -125,7 +125,22 @@ export default function App(){
  return <>
  <div className="site-nav"><nav>{navItems.map(n=><a key={n.id} href={'#'+n.id} aria-current={current===n.id?'location':undefined}>{n.label}</a>)}</nav></div>
  <main id="about">
- <svg className="thread" aria-hidden="true"><path /></svg>
+ <svg className="thread" aria-hidden="true">
+   <defs>
+     {/* Tile the pigment grain so scrolling only changes the existing stroke reveal. */}
+     <filter id="wax-grain" x="0" y="0" width="100%" height="100%">
+       <feTurbulence type="fractalNoise" baseFrequency=".53 .38" numOctaves="3" stitchTiles="stitch"/>
+       <feComponentTransfer>
+         <feFuncA type="linear" slope="3.5" intercept="-.87"/>
+       </feComponentTransfer>
+       <feComposite in="SourceGraphic" operator="in"/>
+     </filter>
+     <pattern id="red-crayon" patternUnits="userSpaceOnUse" width="96" height="96">
+       <rect width="96" height="96" fill="var(--red)" stroke="none" filter="url(#wax-grain)"/>
+     </pattern>
+   </defs>
+   <path />
+ </svg>
  <svg className="pinned-thread" aria-hidden="true">
    <path d="M0 -3000 V-240"/>
    <path className="curl"/>
