@@ -89,25 +89,35 @@ header .rider.cruising .portrait{animation:none;transform:rotate(-7deg)}
 .sticker-space .portrait:not(.ready){visibility:hidden}
 
 .actions{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:18px}
-.actions a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 19px;border:1.5px solid currentColor;font-size:16px;font-weight:600;text-decoration:none;transition:background .18s,color .18s}
 .actions a{
-  border-radius:25px 21px 26px 20px / 54% 47% 53% 46%;
-  box-shadow:0 1px 2px #432c1955,0 3px 7px #432c1940;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 19px;
+  border:1.5px solid transparent;font-size:16px;font-weight:600;text-decoration:none;transition:color .18s;
+  position:relative;isolation:isolate;
+  --cut:polygon(0 45%,5px 19%,17px 4%,36% 6%,66% 0,calc(100% - 14px) 5%,98% 26%,100% 60%,calc(100% - 9px) 89%,79% 100%,49% 95%,17px 99%,4px 78%);
+  --edge:currentColor;
+  --paper:#faf8f1 url("/paper.svg");
+  filter:drop-shadow(0 1px 1px #432c1955) drop-shadow(0 3px 4px #432c1940);
 }
 .actions a:nth-child(even){
-  border-radius:20px 26px 21px 25px / 46% 55% 45% 54%;
+  --cut:polygon(0 56%,3px 28%,13px 8%,31% 0,58% 5%,calc(100% - 17px) 1%,calc(100% - 4px) 21%,100% 47%,96% 79%,calc(100% - 16px) 98%,65% 94%,34% 100%,12px 91%);
 }
-.work-actions a:first-child{background:#bd3826;border-color:#bd3826;color:#fff}
+/* Keep the cut edges behind the label and the full hit area intact. */
+.actions a::before,.actions a::after{
+  content:"";position:absolute;z-index:-1;clip-path:var(--cut);transition:background-color .18s;
+}
+.actions a::before{inset:-1.5px;background:var(--edge)}
+.actions a::after{inset:0;background:var(--paper)}
+.work-actions a:first-child{--edge:#bd3826;--paper:var(--edge);color:#fff}
 .work-actions a.instagram:first-child{
-  background:linear-gradient(115deg,#d65316,#c51b64 44%,#8037af 82%,#5354bf) border-box;
-  border-color:transparent;
+  --edge:linear-gradient(115deg,#d65316,#c51b64 44%,#8037af 82%,#5354bf);
 }
-.work-actions a.instagram:first-child:is(:hover,:focus-visible){filter:brightness(.88)}
+.work-actions a.instagram:first-child:is(:hover,:focus-visible)::before{filter:brightness(.88)}
+.contact-actions a.linkedin::after,.work-actions a:first-child::after{display:none}
 .external-arrow{flex:none;vertical-align:middle}
 .contact-actions .external-arrow{font-size:19px}
-.actions a:is(:hover,:focus-visible){background:#24211e;color:#fff;border-color:#24211e}
-.contact-actions a.linkedin{background:#0a66c2;border-color:#0a66c2;color:white}
-.contact-actions a.linkedin:is(:hover,:focus-visible){background:#084e94;border-color:#084e94}
+.actions a:is(:hover,:focus-visible){--edge:#24211e;--paper:var(--edge);color:#fff}
+.contact-actions a.linkedin{--edge:#0a66c2;color:white}
+.contact-actions a.linkedin:is(:hover,:focus-visible){--edge:#084e94}
 @media(max-width:520px){.actions{gap:8px}.actions a{flex:1;gap:7px;font-size:14px;padding:0 9px;white-space:nowrap}}
 
 @media (min-width:1180px) {
