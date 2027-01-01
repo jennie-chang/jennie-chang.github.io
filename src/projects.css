@@ -56,3 +56,4 @@
 .decision[open] summary::after{content:"−"}
 .decision summary:hover strong{text-decoration:underline;text-underline-offset:4px}
 .decision blockquote{margin:8px 0 16px;padding-left:16px;border-left:3px solid var(--red);font:italic 1.2em/1.4 Georgia,serif}
+.portfolio .source-page{color:#625e58;font:400 14px/1.5 Inter,sans-serif;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}

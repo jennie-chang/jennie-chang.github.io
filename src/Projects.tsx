@@ -36,6 +36,11 @@ export function ProjectList({ featured = false }) {
 
 function CaseStudy({ project }: { project: Project }) {
   const Article = articles[`./project/${project.slug}/index.mdx`]
+  function Page({ n, end }: { n: number; end?: number }) {
+    return <a className="source-page" href={`${project.href}#page=${n}`} target="_blank" rel="noreferrer">
+      {end ? `pp. ${n}–${end}` : `p. ${n}`}
+    </a>
+  }
   function Pages({ slides }: { slides: Record<string, string> }) {
     return <div className="preview-pages">
       {Object.entries(slides).map(([page, caption]) => {
@@ -44,7 +49,7 @@ function CaseStudy({ project }: { project: Project }) {
           <a href={src} target="_blank" rel="noreferrer" aria-label={`Enlarge page ${page} — ${caption}`}>
             <img src={src} loading="lazy" width="1440" height="809" alt={caption}/>
           </a>
-          <figcaption>p. {page} · {caption}</figcaption>
+          <figcaption><Page n={Number(page)}/> · {caption}</figcaption>
         </figure>
       })}
     </div>
@@ -53,7 +58,7 @@ function CaseStudy({ project }: { project: Project }) {
     <a href="/projects">← All projects</a>
     <h1><img className="mark" src={`/marks/${project.mark}.png`} alt=""/>{project.title}</h1>
     <p>{project.description}</p>
-    <Article components={{ Pages, Comparison }}/>
+    <Article components={{ Page, Pages, Comparison }}/>
     {project.href && <div className="actions work-actions"><a href={project.href} download>Download PDF ↓</a></div>}
   </article>
 }
