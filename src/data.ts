@@ -10,7 +10,7 @@ export const navItems = [
 export type LinkIcon = 'linkedin' | 'instagram'
 
 type WorkBase = {
-  mark?: string
+  mark: string
   company: string
   qualifier?: string
   role: string
@@ -46,17 +46,6 @@ export const work: WorkItem[] = [
       'Combined four sources into a library of 587 customer quotes.',
       'Built a Glean AI agent that finds customer stories and shows usage rights in 20–50 seconds.',
       'Used Claude to extract quotes, flag duplicates and send new entries for approval.',
-    ],
-  },
-  {
-    action: 'links',
-    links: [],
-    company: 'ConnectXPro (Patexia)',
-    role: 'CRM & Email Marketing Project',
-    date: 'Sep 2026 – Dec 2026',
-    bullets: [
-      'Built a CRM to separate clients from prospects during a rebrand.',
-      'Wrote rebrand emails and designed two campaigns for attorneys, with follow-ups based on replies and engagement.',
     ],
   },
   {
@@ -126,17 +115,6 @@ export const work: WorkItem[] = [
     ariaLabel: 'Eastern Broadcasting news clip',
     href: 'https://youtube.com/playlist?list=PLn-5AXjKVhYbgSlM5RlC2W45BCBl5dRUH&si=yZ7HTF6fLKmsKM5a',
     cta: 'View My Work',
-  },
-  {
-    action: 'links',
-    links: [],
-    company: 'Chinese Television System',
-    role: 'TV Marketing Planning Specialist',
-    date: 'Jul 2021 – Jun 2022',
-    bullets: [
-      'Used viewing habits to shape TV segments that lifted online storefront engagement by 40%.',
-      'Designed reusable social templates to promote shows and drive viewers to shop online.',
-    ],
   },
 ]
 

@@ -156,7 +156,7 @@ export default function App(){
        event.currentTarget.querySelector('summary')?.focus()
      }
    }}>
- <summary><div><b>{w.mark && <LogoSticker mark={w.mark}/>} {w.company}{w.qualifier && <span className="company-qualifier"> {w.qualifier}</span>}</b><small>{w.role}</small></div><time>{w.date.replaceAll(' ', '\u00a0').replace('–\u00a0', '– ')}</time></summary>
+ <summary><div><b><LogoSticker mark={w.mark}/>{w.company}{w.qualifier && <span className="company-qualifier"> {w.qualifier}</span>}</b><small>{w.role}</small></div><time>{w.date.replaceAll(' ', '\u00a0').replace('–\u00a0', '– ')}</time></summary>
  <div className="work-panel"><ul>{w.bullets.map(t=><li key={t}><Metric text={t}/></li>)}</ul>
  {(w.action!=='links' || w.links.length>0) && <div className="actions work-actions">
  {(w.action==='sonia' ? [
@@ -164,7 +164,7 @@ export default function App(){
    {label:'Website',href:'https://soniahealth.com',icon:'website' as const},
  ] : w.action==='media' ? [{label:w.cta,href:w.href,icon:'youtube' as const}] : w.links).map(l=>
    <a className={l.icon} key={l.href} href={l.href} target="_blank" rel="noreferrer">
-     {l.icon==='website' ? w.mark && <LogoSticker mark={w.mark}/> : <ActionSticker icon={l.icon}/>}{l.label} <ExternalArrow/>
+     {l.icon==='website' ? <LogoSticker mark={w.mark}/> : <ActionSticker icon={l.icon}/>}{l.label} <ExternalArrow/>
    </a>
  )}
  </div>}</div></details>)}</div></section>
