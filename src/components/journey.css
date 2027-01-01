@@ -81,10 +81,16 @@
   .console .career-arrow{
     display:grid;place-items:center;position:absolute;top:calc(199px - 22px);
     width:44px;height:44px;padding:0;background:transparent;color:black;
+    isolation:isolate;filter:drop-shadow(0 2px 3px #432c1933);
     font:600 38px/1 Caveat,"Bradley Hand",cursive;
   }
+  .career-arrow::before{
+    content:"";position:absolute;inset:0;z-index:-1;background:#fffaf0 url("/paper.svg");
+    clip-path:polygon(43% 1%,62% 2%,78% 8%,91% 20%,96% 35%,100% 49%,96% 65%,86% 82%,71% 94%,51% 100%,34% 97%,17% 89%,6% 73%,1% 57%,3% 37%,10% 23%,25% 9%);
+  }
   .reel + .career-arrow{left:8px}
+  .reel + .career-arrow::before{transform:rotate(-38deg)}
   .career-arrow + .career-arrow{right:8px}
-  .career-arrow:disabled{opacity:.35;cursor:default}
+  .career-arrow:disabled{color:#0006;cursor:default}
   .career-arrow:enabled:hover{color:var(--red)}
 }
