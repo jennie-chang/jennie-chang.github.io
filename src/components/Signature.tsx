@@ -1,4 +1,3 @@
-import { navigate } from '../scroll'
 import { useEffect, useRef } from 'react'
 import './signature.css'
 
@@ -77,9 +76,9 @@ export function Signature() {
   return <div className="signature">
     <div className="credits">
       <div><b>© {year} Jennie C.</b> All Rights Reserved</div>
-      <a href="/" onClick={event=>navigate(event, "about")}>Site by Jennie</a>
+      <a href="/">Site by Jennie</a>
     </div>
-    <a href={location.pathname} onClick={event=>navigate(event, document.getElementById("top") ? "top" : "about")} aria-label="Jennie C. — Back to top">
+    <a href="/" aria-label="Jennie C. — Home">
       Jennie C.<canvas ref={layer} aria-hidden="true"/>
     </a>
   </div>
