@@ -23,14 +23,37 @@ export function Journey(){
   const [level,setLevel]=useState(0)
   useEffect(()=>{
     const el=track.current!
+    const reel=el.firstElementChild!
+    let start=0, span=0, frame=0
     const sync=()=>{
-      const span=el.offsetHeight-el.firstElementChild!.clientHeight
-      if(span>0)setLevel(Math.round(lastIndex*Math.min(1,Math.max(0,(Math.max(74,innerHeight*.1)-el.getBoundingClientRect().top)/(span*slideFraction)))))
+      frame=0
+      if(span<=0) return
+      const progress=Math.min(1,Math.max(0,(scrollY-start)/(span*slideFraction)))
+      setLevel(Math.round(lastIndex*progress))
     }
-    sync()
-    addEventListener('scroll',sync,{passive:true})
-    addEventListener('resize',sync)
-    return ()=>{removeEventListener('scroll',sync);removeEventListener('resize',sync)}
+    const measure=()=>{
+      start=el.getBoundingClientRect().top+scrollY-Math.max(74,innerHeight*.1)
+      span=el.offsetHeight-reel.clientHeight
+      cancelAnimationFrame(frame)
+      sync()
+    }
+    const schedule=()=>{
+      if(!frame && span>0) frame=requestAnimationFrame(sync)
+    }
+    const observer=new ResizeObserver(measure)
+    observer.observe(el)
+    observer.observe(reel)
+    const header=el.closest('main')?.querySelector('header')
+    if(header) observer.observe(header)
+    measure()
+    addEventListener('scroll',schedule,{passive:true})
+    addEventListener('resize',measure)
+    return ()=>{
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+      removeEventListener('scroll',schedule)
+      removeEventListener('resize',measure)
+    }
   },[])
   function slideOnWheel(e:React.WheelEvent<HTMLDivElement>){
     // Let vertical gestures drive the page and its sticky timeline.
