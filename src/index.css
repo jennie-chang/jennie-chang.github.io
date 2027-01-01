@@ -4,6 +4,8 @@ main{isolation:isolate;width:min(78%,600px);margin:auto;position:relative;paddin
 .site-nav>nav{position:sticky;top:0;z-index:5;background:#faf8f1 url("/paper.svg");mask-image:linear-gradient(black 70%,transparent);display:flex;justify-content:flex-end;gap:5%;padding:19px 0 30px;font-size:var(--nav-size)}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:5px}
 nav a,.project{text-decoration:none}
+:where(nav a,.credits a):visited{color:#625e58}
+:is(.project,.see-more,article>a,.portfolio .source-page):visited:not(:hover){color:#ad3222}
 .site-nav>nav a[aria-current]{color:var(--red);text-decoration:underline;text-decoration-thickness:2px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 a:hover,summary:hover,span{color:var(--red)}
