@@ -11,8 +11,8 @@
 }
 .pass[aria-pressed=true]{opacity:1}
 .pass img:not(.mark){display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
-.pass img[src$="podcast-host.jpg"]{position:absolute;inset:0;height:75%;object-position:33% center;border-radius:17px 17px 0 0}
-.pass img[src$="sonia-team.jpg"]{position:absolute;inset:0;height:75%;object-position:55% bottom;border-radius:17px 17px 0 0}
+.pass img[src$="podcast-host.webp"]{position:absolute;inset:0;height:75%;object-position:33% center;border-radius:17px 17px 0 0}
+.pass img[src$="sonia-team.webp"]{position:absolute;inset:0;height:75%;object-position:55% bottom;border-radius:17px 17px 0 0}
 .pass:before,.pass:after{content:"";position:absolute;left:50%;transform:translateX(-50%)}
 .pass:before{top:10px;width:44px;height:6px;border-radius:6px;background:#faf8f1;box-shadow:inset 0 2px 2px #302b2966}
 .pass:after{top:-90px;height:102px;width:38px;background:linear-gradient(95deg,#c4c3c1,#a6a5a4 65%,#92918e);box-shadow:3px 4px 6px #211c1838}

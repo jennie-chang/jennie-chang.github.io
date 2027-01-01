@@ -4,7 +4,7 @@ import { CrayonDefs } from './Contact'
 
 export function Portrait(){
  return (
- <div className="sticker-space"><div className="rider"><div className="portrait"><img src="/profile.jpg" alt="Jennie Chang" fetchPriority="high" draggable="false"/></div></div></div>
+ <div className="sticker-space"><div className="rider"><div className="portrait"><img src="/profile.webp" alt="Jennie Chang" fetchPriority="high" draggable="false"/></div></div></div>
  )
 }
 

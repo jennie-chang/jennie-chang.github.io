@@ -4,11 +4,11 @@ import { useEffect, useRef, useState } from 'react'
 import './journey.css'
 
 const scenes = [
-  ['2022','Tech Reporter','Eastern Broadcasting','Reported on tech and later anchored live financial news for 210K+ viewers.','/images/ai-server.jpg','ebc'],
-  ['2024','CRM Specialist + Podcast Host','Hua Nan Bank','Turned customer questions into a podcast averaging 45K views per episode.','/images/podcast-host.jpg','hncb'],
-  ['2025','Marketing Analyst','USC Marshall','Told 12 students’ internship stories and drew 64K+ views.','/images/usc-team.jpg','usc'],
-  ['2026','Growth Intern','Sonia AI','Tested creator content and boosted select posts to reach 32K Instagram viewers.','/images/sonia-team.jpg','sonia'],
-  ['2026','Customer Advocacy Intern','Cribl','Made 600+ customer quotes searchable with AI in 20–50 seconds.','/images/cribl-full.jpg','cribl'],
+  ['2022','Tech Reporter','Eastern Broadcasting','Reported on tech and later anchored live financial news for 210K+ viewers.','/images/ai-server.webp','ebc'],
+  ['2024','CRM Specialist + Podcast Host','Hua Nan Bank','Turned customer questions into a podcast averaging 45K views per episode.','/images/podcast-host.webp','hncb'],
+  ['2025','Marketing Analyst','USC Marshall','Told 12 students’ internship stories and drew 64K+ views.','/images/usc-team.webp','usc'],
+  ['2026','Growth Intern','Sonia AI','Tested creator content and boosted select posts to reach 32K Instagram viewers.','/images/sonia-team.webp','sonia'],
+  ['2026','Customer Advocacy Intern','Cribl','Made 600+ customer quotes searchable with AI in 20–50 seconds.','/images/cribl-full.webp','cribl'],
 ]
 const years = [...new Set(scenes.map(([year])=>year))]
 const lastIndex = scenes.length - 1
@@ -107,7 +107,7 @@ export function Journey(){
           <button key={place} className="pass" data-brand={mark} aria-label={role+' at '+place+(mark==='ebc'?', AI Server':'')} aria-pressed={i===level}
             style={{'--offset':((i-level)*112-50)+'%'} as React.CSSProperties}
             onClick={()=>jump(i)}>
-            <img src={photo} alt="" draggable="false" />
+            <img src={photo} loading={i < 2 ? "eager" : "lazy"} fetchPriority={i < 2 ? "auto" : "low"} alt="" draggable="false" />
             {mark==='ebc' && <span className="server-label">
               AI Server
               <svg viewBox="0 0 36 30" aria-hidden="true">

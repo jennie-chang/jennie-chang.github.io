@@ -41,7 +41,7 @@ export function Footer(){
       if(e.detail && dragged.current)e.preventDefault()
       dragged.current=false
     }}>
-    <span className="pass"><img src="/profile.jpg" alt="" draggable="false"/><span className="pass-copy"><strong>Jennie Chang</strong>Los Angeles, CA</span></span>
+    <span className="pass"><img src="/profile.webp" alt="" draggable="false"/><span className="pass-copy"><strong>Jennie Chang</strong>Los Angeles, CA</span></span>
    </a>
  </div><Signature /></footer>
 }
