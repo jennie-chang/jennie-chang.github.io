@@ -175,7 +175,7 @@ export const projectGroups: { label: string; projects: Project[] }[] = [
     label: 'Analytics',
     projects: [
       {
-        mark: 'usc',
+        mark: 'spotify',
         title: 'Spotify — Streaming Analytics',
         description: 'Used regression in R to recommend release schedules based on genre and streaming patterns.',
       },
