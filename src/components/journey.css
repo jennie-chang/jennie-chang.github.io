@@ -75,3 +75,16 @@
   fill:none;stroke:var(--badge);stroke-width:2.6;stroke-linecap:round;
   stroke-linejoin:round;filter:drop-shadow(0 1px 1px #000a)
 }
+
+.career-arrow{display:none}
+@media(min-width:651px){
+  .console .career-arrow{
+    display:grid;place-items:center;position:absolute;top:calc(199px - 22px);
+    width:44px;height:44px;border-radius:50%;background:#faf8f1;color:var(--red);
+    box-shadow:0 2px 8px #432c1930;
+  }
+  .reel + .career-arrow{left:8px;transform:rotate(180deg)}
+  .career-arrow + .career-arrow{right:8px}
+  .career-arrow:disabled{opacity:.35;cursor:default}
+  .career-arrow:enabled:is(:hover,:focus-visible){background:var(--red);color:white}
+}

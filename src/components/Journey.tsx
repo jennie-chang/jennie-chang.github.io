@@ -117,6 +117,16 @@ export function Journey(){
             <span className="pass-copy"><strong>{role}</strong><LogoSticker mark={mark}/>{place}</span>
           </button>)}
       </div>
+      {[-1,1].map(direction=>{
+        const next=level+direction
+        return <button key={direction} className="career-arrow"
+          aria-label={direction<0 ? 'Previous role' : 'Next role'}
+          disabled={next<0 || next>lastIndex} onClick={()=>jump(next)}>
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </button>
+      })}
       <div className="years">{years.map(year=>
         <button key={year} aria-pressed={year===scenes[level][0]} onClick={()=>jumpToYear(year)}>{year}</button>)}</div>
       <p aria-live="polite" key={level}><Metric text={scenes[level][3]}/></p>
