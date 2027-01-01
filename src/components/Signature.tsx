@@ -2,6 +2,7 @@ import { navigate } from '../scroll'
 import { useEffect, useRef } from 'react'
 import './signature.css'
 
+const year = new Date().getFullYear()
 const bayer = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5]
 
 export function Signature() {
@@ -75,7 +76,7 @@ export function Signature() {
 
   return <div className="signature">
     <div className="credits">
-      <div><b>© Jennie C.</b> All Rights Reserved</div>
+      <div><b>© {year} Jennie C.</b> All Rights Reserved</div>
       <a href="/" onClick={event=>navigate(event, "about")}>Site by Jennie</a>
     </div>
     <a href={location.pathname} onClick={event=>navigate(event, document.getElementById("top") ? "top" : "about")} aria-label="Jennie C. — Back to top">
