@@ -21,6 +21,7 @@ export default function App(){
  let length=0,start=0,end=0
  let frame=0,position=scrollY,base=0,margin=0,width=0,max=1
  let enter=0,exit=0,anchor=0,first=0,last=0
+ let approach='',route=''
  const draw=()=>{
    frame=0
    position=Math.max(0,scrollY)
@@ -38,7 +39,11 @@ export default function App(){
    sticker.classList.toggle('cruising',pinned)
    line.style.visibility=pinned?'hidden':'visible'
    pin.style.visibility=pinned?'visible':'hidden'
-   // During the pinned reel the thread advances one pixel per pixel scrolled.
+   // Draw the entry curl before handing it off to the identical fixed curl.
+   const approaching=exit>enter && position<enter && !reduced.matches
+   const path=approaching ? approach : route
+   if(line.getAttribute('d')!==path) line.setAttribute('d',path)
+   const activeLength=approaching ? first : length
    let distance=start+(length-start)*Math.min(1,position/max)
    if(exit>enter){
      if(position<enter) distance=start+(first-start)*position/enter
@@ -54,7 +59,10 @@ export default function App(){
    const cy=pt.y-(1-shrink)*85*scale
 
    const reveal=reduced.matches?1:Math.min(1,Math.max(0,(distance-length+75)/75))
-   if(!pinned) line.style.strokeDashoffset=String(reduced.matches?0:length-distance)
+   if(!pinned){
+     line.style.strokeDasharray=String(activeLength)
+     line.style.strokeDashoffset=String(reduced.matches?0:activeLength-distance)
+   }
    sticker.style.transform=reduced.matches?'none':cruising
      ? `translate(${Math.max(94*scale,margin-Math.min(64,width*.105)-90*scale)-82.5}px,${anchor-89}px) scale(${scale})`
      : `translate(${cx-82.5}px,${cy-base-89}px) scale(${scale})`
@@ -97,12 +105,14 @@ export default function App(){
    const measure=document.createElementNS('http://www.w3.org/2000/svg','path')
    measure.setAttribute('d',intro)
    start=measure.getTotalLength()
-   measure.setAttribute('d',turn)
-   first=measure.getTotalLength()+enter+anchor-y-105
-   line.setAttribute('d',`${turn} ${career} ${loop(document.getElementById('work')!.offsetTop+100)} ${loop(document.getElementById('project')!.offsetTop+100)} C${-x*1.6} ${end-380} ${-x*.35} ${end-280} ${-x} ${end-145} C${-x} ${end-35} ${badgeX} ${end-125} ${badgeX} ${end}`)
+   approach=turn+` V${enter+anchor-240} ${loop(enter+anchor-70)}`
+   measure.setAttribute('d',approach)
+   first=measure.getTotalLength()
+   measure.setAttribute('d',turn+career)
+   last=measure.getTotalLength()
+   route=`${turn} ${career} ${loop(document.getElementById('work')!.offsetTop+100)} ${loop(document.getElementById('project')!.offsetTop+100)} C${-x*1.6} ${end-380} ${-x*.35} ${end-280} ${-x} ${end-145} C${-x} ${end-35} ${badgeX} ${end-125} ${badgeX} ${end}`
+   line.setAttribute('d',route)
    length=line.getTotalLength()
-   line.style.strokeDasharray=String(length)
-   last=first+exit-enter+curl.getTotalLength()-240
    cancelAnimationFrame(frame)
    draw()
  }
