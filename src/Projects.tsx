@@ -68,8 +68,9 @@ export function ProjectsPage({ project }: { project?: Project }) {
   return <>
     <Navigation current={current}/>
     <main className="portfolio" id="top">
-      {project ? <CaseStudy project={project}/> : <><Thread catalogue setCurrent={setCurrent}/><h1>All projects<span>.</span></h1><ProjectList/></>}
-      <Contact loop={!!project} />
+      <Thread catalogue setCurrent={setCurrent}/>
+      {project ? <CaseStudy project={project}/> : <><h1>All projects<span>.</span></h1><ProjectList/></>}
+      <Contact />
     </main>
     <Footer />
   </>

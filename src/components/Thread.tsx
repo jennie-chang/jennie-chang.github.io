@@ -94,7 +94,19 @@ export function Thread({ catalogue=false, setCurrent }: { catalogue?: boolean; s
    const loop=(at:number)=>`C${-x*1.45} ${at-130} ${-x*.35} ${at+36} ${-x} ${at+24} S${-x*.65} ${at-76} ${-x} ${at+70}`
    const measure=document.createElementNS('http://www.w3.org/2000/svg','path')
    let prefix
-   if(catalogue){
+   const article=main.querySelector('article')
+   if(catalogue && article){
+     prefix=`M${-x} 0`
+     start=160
+     // Re-anchor the curls when a disclosure changes the article height.
+     let previous=0
+     for(const heading of article.querySelectorAll('h2')){
+       const at=heading.offsetTop+16
+       if(at-previous<360) continue
+       prefix+=` V${at-180} ${loop(at)}`
+       previous=at
+     }
+   }else if(catalogue){
      const rows=main.querySelectorAll<HTMLElement>('.project')
      const middle=rows[Math.floor(rows.length/2)].offsetTop
      prefix=`M${-x} 0 V${middle-180} ${loop(middle)}`
