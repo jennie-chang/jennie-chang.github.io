@@ -1,10 +1,12 @@
+import { Funnel } from './Funnel'
+
 ## Who buys the drink without knowing the founder?
 
 A podcast fan already knows the voice behind Unwell. For someone scrolling past it for the first time, our creative started with a familiar moment instead. The morning after a long night out.
 
 ## Where would the first $100,000 go?
 
-<Comparison label="Proposed launch budget · USD" rows={[
+<Comparison label="Proposed launch budget · USD" source={<Page n={9}/>} rows={[
   ["Paid social",50,"$50,000"],["Creators",25,"$25,000"],["Search",10,"$10,000"],
   ["Email & web",5,"$5,000"],["PR",5,"$5,000"],["Testing",5,"$5,000"]
 ]} />
@@ -13,7 +15,7 @@ We set aside a quarter for creators to show when they’d reach for the drink. P
 
 ## Where might shoppers hesitate?
 
-<Comparison scale={100} label="Estimated share moving to the next step (pp. 56–57)" rows={[
+<Comparison scale={100} label="Estimated share moving to the next step" source={<Page n={56} end={57}/>} rows={[
   ["Landing → Product", 45, "≈45%"],
   ["Product → Cart", 12, "≈12%"],
   ["Cart → Checkout", 75, "≈75%"],
@@ -21,6 +23,10 @@ We set aside a quarter for creators to show when they’d reach for the drink. P
 ]} />
 
 We used industry benchmarks to model each step. The product page stood out. Only **12 in 100** visitors would add a drink to their cart. I’d test whether a creator describing the flavor helps a first-time buyer decide.
+
+For **10,000 landing page visits**, how many orders could a better product page bring in? Adjust the cart rate while the other estimates stay fixed.
+
+<Funnel/>
 
 ## Give the cart a personality
 

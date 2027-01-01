@@ -61,3 +61,7 @@
 .scenario{display:block;margin:24px 0 0}
 .scenario b{float:right;color:#ad3222}
 .scenario input{display:block;width:100%;margin:8px 0;height:28px;accent-color:var(--red);cursor:pointer}
+.funnel{display:flex;justify-content:space-between;list-style:none;padding:0;text-align:center;font-size:clamp(13px,2vw,16px)}
+.funnel li{flex:1}
+.funnel li+li{border-left:1px solid #24211e38}
+.funnel strong{display:block;color:#ad3222;font:600 36px/1.2 Caveat,"Bradley Hand",cursive}
