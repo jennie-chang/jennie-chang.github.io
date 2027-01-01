@@ -119,6 +119,7 @@ export const work: WorkItem[] = [
 ]
 
 export type Project = {
+  slug: string
   mark: string
   title: string
   description: string
@@ -131,20 +132,23 @@ export const projectGroups: { label: string; projects: Project[] }[] = [
     projects: [
       {
         mark: 'chatgpt',
+        slug: 'chatgpt',
         title: 'ChatGPT — Why Subscribers Leave',
         description:
-          'Designed surveys and ran focus groups to learn why people renew, switch or cancel.',
+          'Studied how 12 people chose between AI tools and what made them switch.',
         href: '/projects/chatgpt-customer-loyalty-and-subscription-behavior-analysis.pdf',
       },
       {
         mark: 'nvidia',
+        slug: 'nvidia',
         title: 'NVIDIA — Integrated Marketing Plan',
         description:
-          'Compared GPU profitability and customer needs to recommend sales channels and a five-year product roadmap.',
+          'Built a five-year GeForce RTX plan around how gamers and creators choose a graphics card.',
         href: '/projects/nvidia-integrated-marketing-plan.pdf',
       },
       {
         mark: 'amazon',
+        slug: 'amazon',
         title: 'Amazon — UX Research & Design',
         description:
           'Interviewed international shoppers and tested checkout prototypes to clarify fees and membership perks.',
@@ -157,6 +161,7 @@ export const projectGroups: { label: string; projects: Project[] }[] = [
     projects: [
       {
         mark: 'unwell',
+        slug: 'unwell',
         title: 'Unwell — GTM Strategy',
         description:
           'Planned a 12-month launch linking creator videos, paid social and email to retail sales.',
@@ -164,6 +169,7 @@ export const projectGroups: { label: string; projects: Project[] }[] = [
       },
       {
         mark: 'usc',
+        slug: 'usc',
         title: 'USC — Social Media Analytics',
         description:
           'Built a Python and R dashboard to compare topics, posting times and formats across six years of presidential social media posts.',
@@ -176,14 +182,18 @@ export const projectGroups: { label: string; projects: Project[] }[] = [
     projects: [
       {
         mark: 'spotify',
+        slug: 'spotify',
         title: 'Spotify — Streaming Analytics',
         description: 'Used regression in R to recommend release schedules based on genre and streaming patterns.',
       },
       {
         mark: 'usc',
+        slug: 'retail',
         title: 'North American Retail Sales',
         description: 'Cleaned 100K+ sales records and used SQL to compare regions and seasonal trends.',
       },
     ],
   },
 ]
+
+export const projects = projectGroups.flatMap(group => group.projects)

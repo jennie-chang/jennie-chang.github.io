@@ -4,8 +4,8 @@ import { ExternalArrow, ActionSticker } from './components/Icons'
 import { Journey } from "./components/Journey"
 import { Footer } from './components/Footer'
 import { useLayoutEffect, useState } from 'react'
-import { navigate, pathFor } from './scroll'
-import { work, projectGroups, email, navItems } from './data'
+import { Navigation, ProjectList } from './Projects'
+import { work, email, navItems } from './data'
 
 
 export default function App(){
@@ -163,7 +163,7 @@ export default function App(){
  return ()=>{active=false;cancelAnimationFrame(frame);frame=0;observer.disconnect();removeEventListener("scroll",schedule);removeEventListener("resize",layout)}
  },[])
  return <>
- <div className="site-nav"><nav>{navItems.map(n=><a key={n.id} href={pathFor(n.id)} onClick={event=>navigate(event,n.id)} aria-current={current===n.id?'location':undefined}>{n.label}</a>)}</nav></div>
+ <Navigation current={current} home />
  <main id="about">
  <svg className="thread" aria-hidden="true">
    <defs>
@@ -222,12 +222,11 @@ export default function App(){
    </a>
  )}
  </div>}</div></details>)}</div></section>
- <section id="project"><h2>Selected projects</h2>{projectGroups.flatMap(g=>g.projects).map(p=>{
-   const content = <div><b><img className="mark" src={`/marks/${p.mark}.png`} alt=""/>{p.title}</b><small><Metric text={p.description}/></small></div>
-   return p.href
-     ? <a className="project" key={p.title} href={p.href} target="_blank" rel="noreferrer">{content}<ExternalArrow/></a>
-     : <div className="project" key={p.title}>{content}</div>
- })}</section>
+ <section id="project">
+   <h2>Selected projects</h2>
+   <ProjectList featured />
+   <a className="see-more" href="/projects">See more →</a>
+ </section>
  <section id="contact">
  <div className="contact-cta">
    <h2>Let’s talk<span>.</span></h2><div className="actions contact-actions">
