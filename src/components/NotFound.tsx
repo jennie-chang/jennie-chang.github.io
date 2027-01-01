@@ -1,3 +1,4 @@
+import { LinkedInButton } from './Contact'
 import { ExternalArrow } from './Icons'
 export function NotFound() {
   return <main className="missing">
@@ -13,5 +14,8 @@ export function NotFound() {
     </div>
     <h1>This page slipped away<span>.</span></h1>
     <div><a href="/">Back home</a><a href="/projects">View projects <ExternalArrow/></a></div>
+    <div className="actions contact-actions">
+      <LinkedInButton label="Let’s talk on LinkedIn" />
+    </div>
   </main>
 }

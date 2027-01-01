@@ -60,6 +60,10 @@ function ContactLoop() {
   </svg>
 }
 
+export function LinkedInButton({ label = 'LinkedIn' }) {
+  return <a className="linkedin" href="https://www.linkedin.com/in/jennie-chang1/"><ActionSticker icon="linkedin"/>{label} <ExternalArrow/></a>
+}
+
 export function Contact({ loop = false }) {
  return (
  <section id="contact">
@@ -67,7 +71,7 @@ export function Contact({ loop = false }) {
    {loop && <ContactLoop />}
    <h2>Let’s talk<span>.</span></h2><div className="actions contact-actions">
    <a href={'mailto:'+email}><ActionSticker icon="email"/>Email me <ExternalArrow/></a>
-   <a className="linkedin" href="https://www.linkedin.com/in/jennie-chang1/"><ActionSticker icon="linkedin"/>LinkedIn <ExternalArrow/></a>
+   <LinkedInButton />
  </div>
  </div>
  <div className="people-sticker">
