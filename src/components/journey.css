@@ -81,9 +81,11 @@
   .console .career-arrow{
     display:grid;place-items:center;position:absolute;top:calc(199px - 22px);
     width:44px;height:44px;padding:0;background:transparent;color:black;
-    isolation:isolate;filter:drop-shadow(0 2px 3px #432c1933);
+    isolation:isolate;filter:drop-shadow(0 1px 1px #432c1955) drop-shadow(0 3px 4px #432c1940);
     font:600 38px/1 Caveat,"Bradley Hand",cursive;
   }
+  /* Center the visible Caveat strokes within the paper cutout. */
+  .career-arrow > span{color:inherit;transform:translate(-3px,-4px)}
   .career-arrow::before{
     content:"";position:absolute;inset:0;z-index:-1;background:#fffaf0 url("/paper.svg");
     clip-path:polygon(43% 1%,62% 2%,78% 8%,91% 20%,96% 35%,100% 49%,96% 65%,86% 82%,71% 94%,51% 100%,34% 97%,17% 89%,6% 73%,1% 57%,3% 37%,10% 23%,25% 9%);

@@ -122,7 +122,7 @@ export function Journey(){
         return <button key={direction} className="career-arrow"
           aria-label={direction<0 ? 'Previous role' : 'Next role'}
           disabled={next<0 || next>lastIndex} onClick={()=>jump(next)}>
-          {direction<0 ? '<' : '>'}
+          <span aria-hidden="true">{direction<0 ? '<' : '>'}</span>
         </button>
       })}
       <div className="years">{years.map(year=>
