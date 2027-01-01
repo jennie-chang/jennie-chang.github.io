@@ -1,15 +1,16 @@
-export function Comparison({ label, rows }: {
+export function Comparison({ label, rows, scale }: {
   label: string
-  rows: [string, number, string][]
+  scale?: number
+  rows: [name: string, end: number, amount: string, start?: number][]
 }) {
-  const max = Math.max(...rows.map(row => row[1]))
+  const max = scale ?? Math.max(...rows.map(row => row[1]))
   return <figure className="comparison">
     <figcaption>{label}</figcaption>
-    {rows.map(([name, value, amount]) => (
+    {rows.map(([name, end, amount, start = 0]) => (
       <div key={name}>
         <b>{name}</b>
         <div className="bar-track" aria-hidden="true">
-          <div style={{ width: value / max * 100 + '%' }}/>
+          <div style={{ marginLeft: start / max * 100 + '%', width: (end - start) / max * 100 + '%' }}/>
         </div>
         <b>{amount}</b>
       </div>
