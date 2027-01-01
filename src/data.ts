@@ -43,7 +43,7 @@ export const work: WorkItem[] = [
     role: 'Customer Advocacy Intern',
     date: 'Oct 2026 – Dec 2026',
     bullets: [
-      'Combined four sources into a library of 587 customer quotes.',
+      'Combined four sources into a library of 600+ customer quotes.',
       'Built a Glean AI agent that finds customer stories and shows usage rights in 20–50 seconds.',
       'Used Claude to extract quotes, flag duplicates and send new entries for approval.',
     ],
