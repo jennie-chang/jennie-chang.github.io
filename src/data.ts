@@ -59,7 +59,7 @@ export const work: WorkItem[] = [
     bullets: [
       'A plain-text note from the founder drew 38% more replies than a designed welcome email.',
       'Raised email click-through rates by 13% with behavioral segments and A/B tests in Customer.io.',
-      'Coordinated TikTok and Instagram outreach for an affiliate program that generated 31 unpaid posts.',
+      'Coordinated TikTok and Instagram outreach for an affiliate program that generated 31 organic posts with no ad spend.',
     ],
   },
   {
