@@ -1,3 +1,5 @@
+import { ActionButton } from './components/ActionButton'
+import { LogoSticker } from './components/LogoSticker'
 import { PageLayout } from './components/PageLayout'
 import type { MDXContent } from 'mdx/types'
 import { projects, type Project } from './data'
@@ -12,7 +14,7 @@ export function ProjectList({ featured = false }) {
   return (featured ? projects.slice(0, 3) : projects).map(p => (
     <a className="project" key={p.slug} href={'/project/' + p.slug}>
       <div>
-        <b><img className="mark" src={`/marks/${p.mark}.png`} alt=""/>{p.title}</b>
+        <b><LogoSticker mark={p.mark}/>{p.title}</b>
         <small><Metric text={p.description}/></small>
       </div>
       <ExternalArrow/>
@@ -42,10 +44,10 @@ function CaseStudy({ project }: { project: Project }) {
   }
   return <article>
     <a href="/projects">← All projects</a>
-    <h1><img className="mark" src={`/marks/${project.mark}.png`} alt=""/>{project.title}</h1>
+    <h1><LogoSticker mark={project.mark}/>{project.title}</h1>
     <p>{project.description}</p>
     <Article components={{ Page, Pages, Comparison }}/>
-    {project.href && <div className="actions work-actions"><a href={project.href} download>Download PDF ↓</a></div>}
+    {project.href && <div className="actions work-actions"><ActionButton href={project.href} download>Download PDF</ActionButton></div>}
   </article>
 }
 

@@ -1,3 +1,4 @@
+export const linkedIn = 'https://www.linkedin.com/in/jennie-chang1/'
 export const email = 'hua-chen.chang.2026@marshall.usc.edu'
 
 export const navItems = [

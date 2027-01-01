@@ -1,5 +1,5 @@
-import { ExternalArrow, ActionSticker } from './Icons'
-import { email } from '../data'
+import { ActionButton } from './ActionButton'
+import { email, linkedIn } from '../data'
 
 export function CrayonDefs() {
  return (
@@ -20,7 +20,7 @@ export function CrayonDefs() {
 }
 
 export function LinkedInButton({ label = 'LinkedIn' }) {
-  return <a className="linkedin" href="https://www.linkedin.com/in/jennie-chang1/"><ActionSticker icon="linkedin"/>{label} <ExternalArrow/></a>
+  return <ActionButton icon="linkedin" href={linkedIn}>{label}</ActionButton>
 }
 
 export function Contact() {
@@ -28,7 +28,7 @@ export function Contact() {
  <section id="contact">
  <div className="contact-cta">
    <h2>Let’s talk<span>.</span></h2><div className="actions contact-actions">
-   <a href={'mailto:'+email}><ActionSticker icon="email"/>Email me <ExternalArrow/></a>
+   <ActionButton icon="email" href={'mailto:'+email}>Email me</ActionButton>
    <LinkedInButton />
  </div>
  </div>

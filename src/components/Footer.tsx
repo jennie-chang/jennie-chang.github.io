@@ -1,3 +1,4 @@
+import { linkedIn } from '../data'
 import { Signature } from "./Signature"
 import { useRef } from 'react'
 
@@ -17,7 +18,7 @@ export function Footer(){
      void button.offsetWidth
      button.classList.add('dodge')
    }}>
-   <a className="badge-link" href="https://www.linkedin.com/in/jennie-chang1/"
+   <a className="badge-link" href={linkedIn}
     target="_blank" rel="noopener noreferrer" draggable={false}
     aria-label="Jennie Chang on LinkedIn (opens in a new tab)"
     onPointerDown={e=>{
