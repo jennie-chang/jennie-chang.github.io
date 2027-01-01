@@ -1,17 +1,14 @@
+import { Membership } from './Membership'
+
 ## One item, more than $20 in shipping
 
-For a shopper in Taiwan ordering from Amazon Japan, delivery alone could cost more than $20. Our team designed a members-only store around a question people could answer before checkout. Would joining save me money on this order?
+For a shopper in Taiwan ordering from Amazon Japan, delivery alone could cost more than US$20. <Page n={4}/> Our team designed a members-only store around a question people could answer before checkout. Would joining save me money on this order?
 
 ## Make the offer easy to compare
 
 Our prototype put the monthly and annual prices side by side. Eligible orders would ship free, with a 14-day return window.
 
-<Comparison label="Proposed membership cost over one year (p. 5)" rows={[
-  ["12 × NT$188", 2256, "NT$2,256"],
-  ["Annual plan", 1888, "NT$1,888"]
-]} />
-
-Paying annually would save **NT$368** over twelve monthly payments. I’d put that number next to the annual option.
+<Membership source={<Page n={5}/>}/>
 
 <Pages slides={{10:"Choosing a membership plan"}} />
 

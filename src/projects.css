@@ -57,3 +57,7 @@
 .decision summary:hover strong{text-decoration:underline;text-underline-offset:4px}
 .decision blockquote{margin:8px 0 16px;padding-left:16px;border-left:3px solid var(--red);font:italic 1.2em/1.4 Georgia,serif}
 .portfolio .source-page{color:#625e58;font:400 14px/1.5 Inter,sans-serif;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+
+.scenario{display:block;margin:24px 0 0}
+.scenario b{float:right;color:#ad3222}
+.scenario input{display:block;width:100%;margin:8px 0;height:28px;accent-color:var(--red);cursor:pointer}
