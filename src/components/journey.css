@@ -80,11 +80,11 @@
 @media(min-width:651px){
   .console .career-arrow{
     display:grid;place-items:center;position:absolute;top:calc(199px - 22px);
-    width:44px;height:44px;border-radius:50%;background:#faf8f1;color:var(--red);
-    box-shadow:0 2px 8px #432c1930;
+    width:44px;height:44px;padding:0;background:transparent;color:black;
+    font:600 38px/1 Caveat,"Bradley Hand",cursive;
   }
-  .reel + .career-arrow{left:8px;transform:rotate(180deg)}
+  .reel + .career-arrow{left:8px}
   .career-arrow + .career-arrow{right:8px}
   .career-arrow:disabled{opacity:.35;cursor:default}
-  .career-arrow:enabled:is(:hover,:focus-visible){background:var(--red);color:white}
+  .career-arrow:enabled:hover{color:var(--red)}
 }
