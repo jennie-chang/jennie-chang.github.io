@@ -1,34 +1,38 @@
 # Jennie Chang
 
-Portfolio site for Jennie Chang, marketing analyst and storyteller.
+I used to ask questions on camera. Now I ask them about the choices people make, from renewing a subscription to picking a membership plan.
 
-**Live:** https://jennie-chang.github.io/
+[Visit my portfolio](https://jennie-chang.github.io/) · [Explore my projects](https://jennie-chang.github.io/projects/)
 
-## Stack
+<p align="center">
+  <a href="https://jennie-chang.github.io/"><img src=".github/assets/imgs/home.jpg" width="720" alt="Jennie’s portfolio homepage with a cutout portrait, a red crayon trail and a handwritten introduction"></a>
+</p>
 
-- Vite + React + TypeScript
-- GitHub Pages via GitHub Actions
+## Try two projects
 
-## Develop
+<p align="center">
+  <a href="https://jennie-chang.github.io/project/chatgpt/"><img src=".github/assets/imgs/chatgpt.jpg" width="48%" alt="ChatGPT interviews showing why people stay, mix tools or cancel"></a>
+  <a href="https://jennie-chang.github.io/project/amazon/"><img src=".github/assets/imgs/amazon.jpg" width="48%" alt="Amazon membership calculator comparing monthly and annual prices in Taiwan"></a>
+</p>
+
+**[ChatGPT](https://jennie-chang.github.io/project/chatgpt/)** · Open the third interview to see how a school subscription changed one student’s mind.
+
+**[Amazon](https://jennie-chang.github.io/project/amazon/)** · Move the slider from 10 months to 11. Which plan saves you money now?
+
+<details>
+<summary>Build and deploy</summary>
+
+Built with React, TypeScript and Vite.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Open http://localhost:5180/
+Open [localhost:5287](http://127.0.0.1:5287/). To preview the production build, run `npm run build` followed by `npm run preview`.
 
-```bash
-npm run build
-npm run preview
-```
+[GitHub Actions](.github/workflows/deploy.yml) builds every push and deploys `main` to GitHub Pages. Under **Settings → Pages**, select **GitHub Actions** as the source.
 
-## Deploy
+</details>
 
-Every push builds the site. Pushes to `main` also deploy through [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml).
-
-In the GitHub repo settings, set **Pages → Source** to **GitHub Actions**.
-
-## License
-
-Apache-2.0
+[Apache License 2.0](LICENSE)
