@@ -5,7 +5,7 @@ import { navItems, projects, type Project } from './data'
 import { navigate, pathFor } from './scroll'
 import { Metric } from './components/Metric'
 import { ExternalArrow } from './components/Icons'
-import { Comparison, Perspectives } from './Story'
+import { Comparison } from './Story'
 import './projects.css'
 
 const articles = import.meta.glob<MDXContent>('./project/*/index.mdx', { eager: true, import: 'default' })
@@ -51,7 +51,7 @@ function CaseStudy({ project }: { project: Project }) {
     <a href="/projects">← All projects</a>
     <h1><img className="mark" src={`/marks/${project.mark}.png`} alt=""/>{project.title}</h1>
     <p>{project.description}</p>
-    <Article components={{ Pages, Comparison, Perspectives }}/>
+    <Article components={{ Pages, Comparison }}/>
     {project.href && <div className="actions work-actions"><a href={project.href} download>Download PDF ↓</a></div>}
   </article>
 }
