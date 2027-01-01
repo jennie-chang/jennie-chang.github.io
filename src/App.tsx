@@ -22,7 +22,8 @@ export default function App(){
  let frame=0,position=scrollY,base=0,margin=0,width=0,max=1
  let enter=0,exit=0,anchor=0,first=0,last=0
  let approach='',route=''
- const contact=main.querySelector('.contact-cta')!
+ const contact=main.querySelector<HTMLElement>('.contact-cta')!
+ let circleStart=0,circleScroll=0,circleMid=0,circleCenter=0
  const draw=()=>{
    frame=0
    position=Math.max(0,scrollY)
@@ -32,8 +33,6 @@ export default function App(){
    for(const section of sections){
      if(atBottom || section.getBoundingClientRect().top<=threshold) visible=section.id
    }
-   const bounds=contact.getBoundingClientRect()
-   contact.classList.toggle('in-view',bounds.top+Math.min(100,bounds.height*.65)<innerHeight && bounds.bottom>0)
    setCurrent(visible)
    const hash='#'+visible
    if(location.hash!==hash) history.replaceState(history.state,'',hash)
@@ -47,19 +46,27 @@ export default function App(){
    const path=approaching ? approach : route
    if(line.getAttribute('d')!==path) line.setAttribute('d',path)
    const activeLength=approaching ? first : length
-   let distance=start+(length-start)*Math.min(1,position/max)
-   if(exit>enter){
-     if(position<enter) distance=start+(first-start)*position/enter
-     else if(cruising) distance=first+position-enter
-     else distance=last+(length-last)*Math.min(1,(position-exit)/Math.max(1,max-exit))
-   }
+   // Give the extra lap its own scroll interval so it doesn't speed up earlier sections.
+   const sticky=exit>enter
+   const from=sticky ? last : start
+   const scrollFrom=sticky ? exit : 0
+   let distance
+   if(sticky && position<enter) distance=start+(first-start)*position/enter
+   else if(cruising) distance=first+position-enter
+   else if(position<circleScroll) distance=from+(circleStart-from)*(position-scrollFrom)/(circleScroll-scrollFrom)
+   else distance=circleStart+(length-circleStart)*Math.min(1,(position-circleScroll)/Math.max(1,max-circleScroll))
    const pt=line.getPointAtLength(distance)
    const shrink=Math.min(1,(distance-start)/155)
 
    const scale=.84-shrink*(.84-Math.min(.46,width/1250))
    // Anchor the bottom of the portrait first, then its right edge.
-   const cx=Math.max(94*scale-margin,pt.x-shrink*90*scale)
-   const cy=pt.y-(1-shrink)*85*scale
+   // Keep the portrait outside the contact labels while its edge traces the loop.
+   const orbit=Math.min(1,Math.max(0,(distance-circleStart)/80),Math.max(0,(length-distance)/120))
+   const side=Math.min(1,Math.max(0,(pt.x-circleCenter)/100))
+   const lift=Math.max(-1,Math.min(1,(pt.y-circleMid)/65))
+   const cx=Math.max(94*scale-margin,Math.min(innerWidth-margin-85*scale,pt.x-shrink*90*scale+orbit*side*125*scale))
+   const cy=pt.y-(1-shrink)*85*scale+orbit*lift*54*scale
+   sticker.style.pointerEvents=orbit>0 ? 'none' : ''
 
    const reveal=reduced.matches?1:Math.min(1,Math.max(0,(distance-length+75)/75))
    if(!pinned){
@@ -77,10 +84,6 @@ export default function App(){
  const layout=()=>{
    margin=main.getBoundingClientRect().left
    width=main.clientWidth
-   // Finish the thread while the contact buttons are still near mid-screen.
-   const actions=main.querySelector<HTMLElement>('.contact-actions')!
-   const center=actions.getBoundingClientRect().top+scrollY+actions.clientHeight/2
-   max=Math.max(1,Math.min(document.documentElement.scrollHeight-innerHeight,center-innerHeight*.43))
    base=main.querySelector('header')!.offsetTop+main.querySelector<HTMLElement>('.sticker-space')!.offsetTop
    const y=main.querySelector('header')!.offsetTop+135
    const bounds=footer.getBoundingClientRect()
@@ -113,7 +116,27 @@ export default function App(){
    first=measure.getTotalLength()
    measure.setAttribute('d',turn+career)
    last=measure.getTotalLength()
-   route=`${turn} ${career} ${loop(document.getElementById('work')!.offsetTop+100)} ${loop(document.getElementById('project')!.offsetTop+100)} C${-x*1.6} ${end-380} ${-x*.35} ${end-280} ${-x} ${end-145} C${-x} ${end-35} ${badgeX} ${end-125} ${badgeX} ${end}`
+   const box=contact.getBoundingClientRect()
+   const upper=box.top-main.getBoundingClientRect().top-26
+   const lower=upper+box.height+30
+   const mid=(upper+lower)/2
+   const right=box.width+Math.min(28,innerWidth-margin-box.width-5)
+   const left=-Math.min(30,x*.65)
+   const center=box.width/2
+   circleMid=mid
+   circleCenter=center
+   max=Math.max(1,Math.min(document.documentElement.scrollHeight-innerHeight,mid-innerHeight*.31))
+   circleScroll=Math.max(exit>enter ? exit : 0,Math.min(max-1,mid-innerHeight*.78))
+   const lead=`${turn} ${career} ${loop(document.getElementById('work')!.offsetTop+100)} ${loop(document.getElementById('project')!.offsetTop+100)} C${-x*1.6} ${upper-180} ${-x} ${upper-90} ${-x} ${mid}`
+   measure.setAttribute('d',lead)
+   circleStart=measure.getTotalLength()
+   // One continuous stroke: under the buttons, around the heading, then down to the badge.
+   route=lead+`
+     C${-x} ${lower} ${left} ${lower+5} ${center} ${lower}
+     C${right-38} ${lower-4} ${right} ${lower} ${right} ${mid}
+     C${right} ${upper+8} ${right-60} ${upper-5} ${center} ${upper}
+     C${left+34} ${upper+3} ${left} ${upper+8} ${left} ${mid}
+     C${left} ${lower+55} ${badgeX} ${lower+12} ${badgeX} ${end}`
    line.setAttribute('d',route)
    length=line.getTotalLength()
    cancelAnimationFrame(frame)
@@ -122,6 +145,7 @@ export default function App(){
  const observer=new ResizeObserver(layout)
  observer.observe(main)
  observer.observe(footer)
+ observer.observe(contact)
  sections.find(section=>section.id===location.hash.slice(1))?.scrollIntoView({behavior:'instant'})
  layout()
  const photo=sticker.querySelector('img')!
@@ -203,9 +227,6 @@ export default function App(){
  })}</section>
  <section id="contact">
  <div className="contact-cta">
-   <svg className="contact-circle" aria-hidden="true" viewBox="0 0 420 184" preserveAspectRatio="none">
-     <path pathLength="1" d="M310 17 C207 -3 25 0 11 60 S4 174 140 176 C329 184 422 178 412 92 S312 2 184 10"/>
-   </svg>
    <h2>Let’s talk<span>.</span></h2><div className="actions contact-actions">
    <a href={'mailto:'+email}><ActionSticker icon="email"/>Email me <ExternalArrow/></a>
    <a className="linkedin" href="https://www.linkedin.com/in/jennie-chang1/"><ActionSticker icon="linkedin"/>LinkedIn <ExternalArrow/></a>
