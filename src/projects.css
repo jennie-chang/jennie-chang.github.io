@@ -43,3 +43,16 @@
 @media(prefers-reduced-motion:reduce){
   .portfolio > .sticker-space{display:none}
 }
+
+.decision{border-bottom:1px solid #24211e38}
+.decision summary{
+  display:grid;grid-template-columns:1fr 12% 1fr 20px;align-items:center;
+  gap:clamp(6px,2vw,20px);padding:16px 0;cursor:pointer;font-size:clamp(15px,2vw,18px)
+}
+.decision summary::-webkit-details-marker{display:none}
+.decision svg{width:100%;fill:none;stroke:url(#red-crayon) var(--red);stroke-width:3;stroke-linecap:round}
+.decision strong{color:#ad3222;font:600 clamp(24px,4vw,34px)/1 Caveat,"Bradley Hand",cursive}
+.decision summary::after{content:"+";font-size:24px;text-align:center}
+.decision[open] summary::after{content:"−"}
+.decision summary:hover strong{text-decoration:underline;text-underline-offset:4px}
+.decision blockquote{margin:8px 0 16px;padding-left:16px;border-left:3px solid var(--red);font:italic 1.2em/1.4 Georgia,serif}
