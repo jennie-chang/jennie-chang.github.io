@@ -4,11 +4,11 @@ import { useEffect, useRef, useState } from 'react'
 import './journey.css'
 
 const scenes = [
-  ['2022','TV Reporter','Eastern Broadcasting','Explained market moves live on air to 210K+ viewers.','/images/ai-server.jpg','ebc'],
-  ['2024','Podcast Host','Hua Nan Bank','Answered banking questions on a podcast averaging 45K views per episode.','/images/podcast-host.jpg','hncb'],
-  ['2025','Marketing Analyst','USC Marshall','Featured 12 students in an internship series that drew 64K+ views.','/images/usc-team.jpg','usc'],
-  ['2026','Growth Intern','Sonia AI','Tested creator content and boosted select posts for 94K+ Instagram views in 60 days.','/images/sonia-team.jpg','sonia'],
-  ['2026','Customer Advocacy Intern','Cribl','Built an AI search tool that finds customer stories and quotes in 20–50 seconds.','/images/cribl-full.jpg','cribl'],
+  ['2022','TV Reporter','Eastern Broadcasting','Reported on tech and later anchored live financial news for 210K+ viewers.','/images/ai-server.jpg','ebc'],
+  ['2024','Podcast Host','Hua Nan Bank','Turned customer questions into a podcast averaging 45K views per episode.','/images/podcast-host.jpg','hncb'],
+  ['2025','Marketing Analyst','USC Marshall','Told 12 students’ internship stories and drew 64K+ views.','/images/usc-team.jpg','usc'],
+  ['2026','Growth Intern','Sonia AI','Tested creator content and boosted select posts to reach 32K Instagram viewers.','/images/sonia-team.jpg','sonia'],
+  ['2026','Customer Advocacy Intern','Cribl','Made 587 customer quotes searchable with AI in 20–50 seconds.','/images/cribl-full.jpg','cribl'],
 ]
 const years = [...new Set(scenes.map(([year])=>year))]
 const lastIndex = scenes.length - 1

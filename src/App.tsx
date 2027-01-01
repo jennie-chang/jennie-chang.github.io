@@ -156,7 +156,7 @@ export default function App(){
        event.currentTarget.querySelector('summary')?.focus()
      }
    }}>
- <summary><div><b><LogoSticker mark={w.mark}/>{w.company}{w.qualifier && <span className="company-qualifier"> {w.qualifier}</span>}</b><small>{w.role}</small></div><time>{w.date.replaceAll(' ', '\u00a0').replace('–\u00a0', '– ')}</time></summary>
+ <summary><div><b>{w.mark && <LogoSticker mark={w.mark}/>} {w.company}{w.qualifier && <span className="company-qualifier"> {w.qualifier}</span>}</b><small>{w.role}</small></div><time>{w.date.replaceAll(' ', '\u00a0').replace('–\u00a0', '– ')}</time></summary>
  <div className="work-panel"><ul>{w.bullets.map(t=><li key={t}><Metric text={t}/></li>)}</ul>
  {(w.action!=='links' || w.links.length>0) && <div className="actions work-actions">
  {(w.action==='sonia' ? [
@@ -164,11 +164,16 @@ export default function App(){
    {label:'Website',href:'https://soniahealth.com',icon:'website' as const},
  ] : w.action==='media' ? [{label:w.cta,href:w.href,icon:'youtube' as const}] : w.links).map(l=>
    <a className={l.icon} key={l.href} href={l.href} target="_blank" rel="noreferrer">
-     {l.icon==='website' ? <LogoSticker mark={w.mark}/> : <ActionSticker icon={l.icon}/>}{l.label} <ExternalArrow/>
+     {l.icon==='website' ? w.mark && <LogoSticker mark={w.mark}/> : <ActionSticker icon={l.icon}/>}{l.label} <ExternalArrow/>
    </a>
  )}
  </div>}</div></details>)}</div></section>
- <section id="project"><h2>Selected projects</h2>{projectGroups.flatMap(g=>g.projects).map(p=><a className="project" key={p.title} href={p.href} target="_blank" rel="noreferrer"><div><b><img className="mark" src={`/marks/${p.mark}.png`} alt=""/>{p.title}</b><small><Metric text={p.description}/></small></div><ExternalArrow/></a>)}</section>
+ <section id="project"><h2>Selected projects</h2>{projectGroups.flatMap(g=>g.projects).map(p=>{
+   const content = <div><b><img className="mark" src={`/marks/${p.mark}.png`} alt=""/>{p.title}</b><small><Metric text={p.description}/></small></div>
+   return p.href
+     ? <a className="project" key={p.title} href={p.href} target="_blank" rel="noreferrer">{content}<ExternalArrow/></a>
+     : <div className="project" key={p.title}>{content}</div>
+ })}</section>
  <section id="contact"><h2>Let’s talk<span>.</span></h2><div className="actions contact-actions">
    <a href={'mailto:'+email}><ActionSticker icon="email"/>Email me <ExternalArrow/></a>
    <a className="linkedin" href="https://www.linkedin.com/in/jennie-chang1/"><ActionSticker icon="linkedin"/>LinkedIn <ExternalArrow/></a>

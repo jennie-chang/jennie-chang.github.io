@@ -22,6 +22,7 @@ h2{font-size:clamp(30px,5vw,46px)}
 p{font-size:clamp(18px,2.3vw,24px);letter-spacing:-.035em;line-height:1.4;margin:16px 0}
 section{padding-top:60px}
 summary,.project{display:flex;align-items:center;gap:15px;cursor:pointer;padding:20px 0;justify-content:space-between}
+div.project{cursor:default}
 summary::-webkit-details-marker{display:none}
 summary:after{content:'+';font-size:24px}
 details[open] summary:after{content:'−'}
