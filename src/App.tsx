@@ -133,10 +133,9 @@ export default function App(){
  <header>
  <div className="sticker-space"><div className="rider"><div className="portrait"><img src="/profile.jpg" alt="Jennie Chang" fetchPriority="high" draggable="false"/></div></div></div>
  <h1>Hi, I’m Jennie<span>.</span></h1>
- <p>I’m a growth marketer based in LA.</p>
- <p>As a kid, I was told I talked too much. I took that as career advice and became a tech reporter, news anchor and podcast host.</p>
- <p>During my MS in Marketing at <b className="school"><img className="mark" src="/marks/usc.png" alt=""/>USC Marshall</b>, I learned to use data to understand what people care about. I still tell stories with heart.</p>
- <p>Come see what I’ve been up to ↓</p>
+ <p>I’m a <mark className="metric">growth marketer</mark> based in LA.</p>
+ <p>As a kid, I was told I talked too much. I took that as career advice and became a <mark className="metric">tech reporter</mark>, <mark className="metric">news anchor</mark> and <mark className="metric">podcast host</mark>.</p>
+ <p>During my MS in Marketing at <b className="school"><img className="mark" src="/marks/usc.png" alt=""/>USC Marshall</b>, I learned to use <mark className="metric">data</mark> to understand what people care about. I still tell <mark className="metric">stories with heart</mark>.</p>
  </header>
  <Journey />
  <section id="work"><h2>Where I’ve worked</h2>
