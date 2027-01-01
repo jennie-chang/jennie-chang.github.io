@@ -1,3 +1,4 @@
+import { Footer } from './components/Footer'
 import type { MDXContent } from 'mdx/types'
 import { navItems, projects, type Project } from './data'
 import { navigate, pathFor } from './scroll'
@@ -57,8 +58,9 @@ function CaseStudy({ project }: { project: Project }) {
 export function ProjectsPage({ project }: { project?: Project }) {
   return <>
     <Navigation current="project"/>
-    <main className="portfolio">
+    <main className="portfolio" id="top">
       {project ? <CaseStudy project={project}/> : <><h1>All projects<span>.</span></h1><ProjectList/></>}
     </main>
+    <Footer />
   </>
 }

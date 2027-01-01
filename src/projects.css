@@ -1,5 +1,6 @@
 .see-more{display:inline-block;margin-top:22px;font-weight:600}
-.portfolio{padding:110px 0 80px}
+.portfolio{padding:110px 0 0}
+.portfolio + footer .badge-link{--drop:1}
 .portfolio h1{font-size:clamp(42px,6vw,64px)}
 .portfolio article h1{font-size:clamp(34px,5vw,52px);line-height:1.1;text-wrap:balance}
 .portfolio article h2{font-size:clamp(24px,4vw,32px);margin:48px 0 12px;line-height:1.15}

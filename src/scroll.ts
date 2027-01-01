@@ -6,6 +6,8 @@ export function pathFor(id: string) {
 
 export function navigate(event: MouseEvent, id: string) {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  const target = document.getElementById(id)
+  if (!target) return
   event.preventDefault()
-  document.getElementById(id)?.scrollIntoView()
+  target.scrollIntoView()
 }

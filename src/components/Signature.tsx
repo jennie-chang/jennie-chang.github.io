@@ -78,7 +78,7 @@ export function Signature() {
       <div><b>© Jennie C.</b> All Rights Reserved</div>
       <a href="/" onClick={event=>navigate(event, "about")}>Site by Jennie</a>
     </div>
-    <a href="/" onClick={event=>navigate(event, "about")} aria-label="Jennie C. — Back to top">
+    <a href={location.pathname} onClick={event=>navigate(event, document.getElementById("top") ? "top" : "about")} aria-label="Jennie C. — Back to top">
       Jennie C.<canvas ref={layer} aria-hidden="true"/>
     </a>
   </div>
