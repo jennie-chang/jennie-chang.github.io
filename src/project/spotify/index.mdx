@@ -1,7 +1,17 @@
+import { Decision } from '../../components/Decision'
+
 ## Does release timing matter equally across genres?
 
 A busy release window can look promising simply because popular genres dominate it. I used regression in R to compare stream counts while accounting for genre and release timing.
 
-## Choosing a release window
+<Decision reason="A busy release week" choice="Check the genre mix" open>
 
-I used those patterns to recommend when to release music for different audiences. I’d treat each window as a starting point for a test. The model alone can’t tell us how the same track would have performed on a different date.
+If that week is packed with releases from a popular genre, its average stream count can look unusually high. I’d compare releases within the same genre first.
+
+</Decision>
+
+<Decision reason="A pattern within a genre" choice="Test the timing">
+
+If the pattern holds, I’d test that window against another week with comparable promotion. The model can’t tell us how the same track would have performed on a different date.
+
+</Decision>

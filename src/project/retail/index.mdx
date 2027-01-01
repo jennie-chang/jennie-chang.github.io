@@ -1,6 +1,20 @@
+import { Decision } from '../../components/Decision'
+
 ## Is a sales spike local or seasonal?
 
-I cleaned more than 100,000 transactions and built SQL reports linked to ERP data. Comparing regions over the same periods helped separate local demand from recurring seasonal peaks.
+I cleaned more than 100,000 transactions and built SQL reports linked to ERP data.
+
+<Decision reason="One region spikes" choice="Check local demand" open>
+
+I’d compare that region with the others over the same weeks, then check for local promotions that might explain the gap.
+
+</Decision>
+
+<Decision reason="Several regions peak together" choice="Look back a year">
+
+I’d line up the same holiday periods across years. A recurring peak would change the baseline I use to judge a campaign.
+
+</Decision>
 
 ## Measuring what an offer adds
 

@@ -4,7 +4,7 @@ export function Decision({ reason, choice, source, quote, children, open }: {
   reason: string
   choice: string
   source?: ReactNode
-  quote: string
+  quote?: string
   children: ReactNode
   open?: boolean
 }) {
@@ -16,7 +16,7 @@ export function Decision({ reason, choice, source, quote, children, open }: {
       </svg>
       <strong>{choice}</strong>
     </summary>
-    <blockquote>“{quote}”</blockquote>
+    {quote && <blockquote>“{quote}”</blockquote>}
     {children}
   </details>
 }

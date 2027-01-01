@@ -1,24 +1,32 @@
+import { Decision } from '../../components/Decision'
+
 ## Whose move-in day is it?
 
 The same photo of a packed car can mean independence to a student and a long drive home to a parent. Our team used the campus calendar to plan how USC’s president could speak to both.
 
-### Students · Where do I start?
+<Decision reason="Students" choice="Where do I start?" source={<Page n={15}/>} open>
 
-I’d hand the camera to a student for a short Reel about the first place they felt at home. A new student could follow their footsteps that afternoon.
+I’d hand the camera to a student for a Reel about the first place they felt at home. A new student could follow their footsteps that afternoon.
 
-### Parents · Who’s there after I leave?
+</Decision>
 
-Once the boxes are unpacked, families want to know where to find support. I’d use Stories to walk from a residence hall to a campus resource and introduce the person at the desk.
+<Decision reason="Parents" choice="Who can help?" source={<Page n={15}/>}>
 
-### Alumni · What’s changed since my first day?
+I’d use Stories to walk from a residence hall to a campus resource and introduce the person at the desk.
+
+</Decision>
+
+<Decision reason="Alumni" choice="What’s changed?" source={<Page n={15}/>}>
 
 I’d pair an archive photo with the same spot today and ask alumni to share a memory from their first week.
+
+</Decision>
 
 ## How long does the story need?
 
 A Reel can show one favorite spot. A walk across campus takes a few more beats, so I’d split it across Stories.
 
-<Comparison label="Suggested video length in seconds (p. 22)" rows={[
+<Comparison label="Suggested video length in seconds" source={<Page n={22}/>} rows={[
   ["IG Stories series", 60, "30–60 s", 30],
   ["IG Reels", 20, "10–20 s", 10],
   ["X", 30, "6–30 s", 6]

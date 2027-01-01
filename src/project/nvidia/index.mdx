@@ -1,8 +1,10 @@
+import { Decision } from '../../components/Decision'
+
 ## What does an extra $50 buy?
 
 Two versions of the RTX 5060 Ti caught my eye. They shared a name, but for $50 more, buyers could double their video memory.
 
-<Comparison label="RTX 50 series · US list prices in our study (p. 65)" rows={[
+<Comparison label="RTX 50 series · US list prices in our study" source={<Page n={65}/>} rows={[
   ["5090", 1999, "$1,999"],
   ["5080", 999, "$999"],
   ["5070 Ti", 749, "$749"],
@@ -14,20 +16,22 @@ Two versions of the RTX 5060 Ti caught my eye. They shared a name, but for $50 m
 
 Twice the memory doesn’t mean twice the speed. So what would make the upgrade worth it? We built two buyer profiles to explore that question.
 
-### Liam wants his evenings back
+<Decision reason="Liam edits after streaming" choice="Compare export times" source={<Page n={48}/>} open>
 
-Liam builds his own PCs and edits video after streaming. He checks independent reviews before buying parts. I’d show him how long each card takes to export the same clip and how well it holds frame rates during a stream.
+Liam builds his own PCs and checks independent reviews. I’d show him both cards exporting the same clip, then compare frame rates during a stream.
 
-### Maya needs a whole PC
+</Decision>
 
-Maya is a design student buying her first desktop. She has one budget for the entire setup. I’d put a finished student project, the PC that rendered it and the total price together on the retail page.
+<Decision reason="Maya is buying her first PC" choice="Price the whole setup" source={<Page n={50}/>}>
+
+Maya has one budget for design school. I’d show a student project alongside the PC that rendered it and the total price.
+
+</Decision>
 
 ## From the card to the whole PC
 
-That distinction shaped our proposal for a creator line with **16–24 GB of video memory**. We recommended working with PC makers and creative software partners to show complete setups running real projects, from 3D scenes to 4K video edits.
+That distinction shaped our proposal for a creator line with **16–24 GB of video memory**. We recommended working with PC makers and creative software partners to show complete setups running real projects, from 3D scenes to 4K video edits. <Page n={78}/>
 
 ## What would count as a win?
 
 I’d track how many buyers chose the higher-memory models, then check margins and customer satisfaction. If more people paid for an upgrade but still struggled with their projects, I’d revisit the recommendation.
-
-The buyer profiles, pricing and scorecard are on pages 48–52 and 65–66 of the full plan.
