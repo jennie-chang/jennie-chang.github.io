@@ -211,6 +211,9 @@ export default function App(){
    <a className="linkedin" href="https://www.linkedin.com/in/jennie-chang1/"><ActionSticker icon="linkedin"/>LinkedIn <ExternalArrow/></a>
  </div>
  </div>
+ <div className="people-sticker">
+   I’m a people person.<br/>I don’t bite!
+ </div>
  </section>
  </main>
  <Footer />

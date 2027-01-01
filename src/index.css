@@ -206,3 +206,22 @@ header .rider.cruising .portrait{animation:none;transform:rotate(-7deg)}
   .contact-circle path{stroke-dasharray:1;stroke-dashoffset:1}
   .contact-cta.in-view .contact-circle path{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s ease-in-out}
 }
+
+#contact{position:relative}
+.people-sticker{
+  position:absolute;right:2%;top:calc(50% + 30px);transform:translateY(-50%) rotate(7deg);
+  padding:20px 16px;text-align:center;white-space:nowrap;
+  font:600 24px/1.1 Caveat,"Bradley Hand",cursive;
+  background:#ffdc69 url("/paper.svg");border:5px solid white;
+  border-radius:48% 52% 45% 55% / 54% 46% 54% 46%;
+  box-shadow:0 3px 6px #432c1933;
+}
+@media(max-width:780px){
+  .people-sticker{
+    top:55px;right:0;transform:rotate(7deg);font-size:clamp(16px,3.7vw,21px);
+    padding:10px 12px;border-width:3px;
+  }
+}
+@media(max-width:410px){
+  .people-sticker{top:23px;right:2%}
+}
