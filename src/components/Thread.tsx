@@ -15,7 +15,7 @@ export function Thread({ catalogue=false, setCurrent }: { catalogue?: boolean; s
    return node ? [node] : []
  })
  const main=document.querySelector('main')!
- const line=main.querySelector('path')!
+ const line=main.querySelector<SVGPathElement>('.thread > path')!
  const pin=main.querySelector<SVGSVGElement>('.pinned-thread')!
  const sticker=main.querySelector<HTMLElement>('.rider')!
  const footer=document.querySelector('footer')!
@@ -27,18 +27,30 @@ export function Thread({ catalogue=false, setCurrent }: { catalogue?: boolean; s
  let approach='',route=''
  const contact=main.querySelector<HTMLElement>('.contact-cta')!
  let circleStart=0,circleScroll=0,circleMid=0,circleCenter=0
+ const initialSection=catalogue?'project':'about'
+ let current=initialSection
+ let sectionTops:number[]=[]
+ let bottom=0
+ let lastPaint=NaN
  const draw=()=>{
    frame=0
    position=Math.max(0,scrollY)
-   const atBottom=position+innerHeight>=document.documentElement.scrollHeight-2
+   const atBottom=position>=bottom
    const threshold=Math.max(80,innerHeight*.25)
-   let visible=catalogue?'project':'about'
-   for(const section of sections){
-     if(atBottom || section.getBoundingClientRect().top<=threshold) visible=section.id
+   let visible=initialSection
+   for(let i=0;i<sections.length;i++){
+     if(atBottom || sectionTops[i]<=position+threshold) visible=sections[i].id
    }
-   setCurrent(visible)
+   if(current!==visible){
+     current=visible
+     setCurrent(visible)
+   }
    const cruising=exit>enter && position>=enter && position<=exit
    const pinned=cruising && !reduced.matches
+   // The pinned curl and reduced-motion view are static between layout changes.
+   const paintPosition=reduced.matches ? -1 : pinned ? enter : Math.min(position,max)
+   if(lastPaint===paintPosition) return
+   lastPaint=paintPosition
    sticker.classList.toggle('cruising',pinned)
    line.style.visibility=pinned?'hidden':'visible'
    pin.style.visibility=pinned?'visible':'hidden'
@@ -83,6 +95,9 @@ export function Thread({ catalogue=false, setCurrent }: { catalogue?: boolean; s
  }
  const schedule=()=>{if(!frame) frame=requestAnimationFrame(draw)}
  const layout=()=>{
+   lastPaint=NaN
+   sectionTops=sections.map(section=>section.getBoundingClientRect().top+scrollY)
+   bottom=document.documentElement.scrollHeight-innerHeight-2
    margin=main.getBoundingClientRect().left
    width=main.clientWidth
    base=catalogue?0:main.querySelector('header')!.offsetTop+main.querySelector<HTMLElement>('.sticker-space')!.offsetTop
@@ -169,6 +184,8 @@ export function Thread({ catalogue=false, setCurrent }: { catalogue?: boolean; s
  observer.observe(main)
  observer.observe(footer)
  observer.observe(contact)
+ sections.forEach(section=>observer.observe(section))
+ reduced.addEventListener("change",layout)
  const target=location.hash.slice(1) || location.pathname.split('/')[1]
  if(!catalogue && target) {
    history.replaceState(history.state,'','/'+location.search)
@@ -184,7 +201,7 @@ export function Thread({ catalogue=false, setCurrent }: { catalogue?: boolean; s
  })
  addEventListener("scroll",schedule,{passive:true})
  addEventListener("resize",layout)
- return ()=>{active=false;cancelAnimationFrame(frame);frame=0;observer.disconnect();removeEventListener("scroll",schedule);removeEventListener("resize",layout)}
+ return ()=>{active=false;cancelAnimationFrame(frame);frame=0;observer.disconnect();reduced.removeEventListener("change",layout);removeEventListener("scroll",schedule);removeEventListener("resize",layout)}
  },[catalogue,setCurrent])
  return <>
  <svg className="thread" aria-hidden="true">
