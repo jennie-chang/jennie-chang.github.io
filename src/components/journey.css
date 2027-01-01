@@ -60,7 +60,7 @@
   border-radius:17px 17px 0 0
 }
 .reel [data-brand="cribl"] .pass-copy{padding:10px 12px;height:76px;box-sizing:content-box}
-.reel [data-brand="cribl"] strong{font-size:18px;line-height:1.3}
+.reel :is([data-brand="cribl"],[data-brand="hncb"]) strong{font-size:18px;line-height:1.3}
 
 .reel [data-brand="ebc"] img:not(.mark){object-position:40% center}
 .server-label{
