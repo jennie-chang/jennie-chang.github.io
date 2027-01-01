@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { Thread } from './components/Thread'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
 import type { MDXContent } from 'mdx/types'
@@ -57,11 +59,12 @@ function CaseStudy({ project }: { project: Project }) {
 }
 
 export function ProjectsPage({ project }: { project?: Project }) {
+  const [current,setCurrent]=useState('project')
   return <>
-    <Navigation current="project"/>
+    <Navigation current={current}/>
     <main className="portfolio" id="top">
-      {project ? <CaseStudy project={project}/> : <><h1>All projects<span>.</span></h1><ProjectList/></>}
-      {project && <Contact loop />}
+      {project ? <CaseStudy project={project}/> : <><Thread catalogue setCurrent={setCurrent}/><h1>All projects<span>.</span></h1><ProjectList/></>}
+      <Contact loop={!!project} />
     </main>
     <Footer />
   </>

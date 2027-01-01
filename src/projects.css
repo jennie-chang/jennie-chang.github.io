@@ -38,3 +38,8 @@
   .contact-loop path{stroke-dasharray:1;stroke-dashoffset:1}
   .contact-loop path.drawn{stroke-dashoffset:0;transition:stroke-dashoffset 1.4s ease-in-out}
 }
+
+.portfolio > .sticker-space{position:absolute;top:0;left:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){
+  .portfolio > .sticker-space{display:none}
+}
