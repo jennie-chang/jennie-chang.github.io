@@ -122,8 +122,9 @@ export function Journey(){
         return <button key={direction} className="career-arrow"
           aria-label={direction<0 ? 'Previous role' : 'Next role'}
           disabled={next<0 || next>lastIndex} onClick={()=>jump(next)}>
-          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+          <svg width="32" height="24" viewBox="0 0 36 26" fill="currentColor" aria-hidden="true">
+            <path d="M2 16C8 16 17 11 30 12Q32 13 30 14C18 14 8 20 2 19Q0 18 2 16Z"/>
+            <path d="M21 3Q22 2 24 4C27 7 31 10 34 11Q36 13 33 15C29 17 24 20 21 23Q18 24 19 21Q22 17 30 13C25 10 19 5 21 3Z"/>
           </svg>
         </button>
       })}
