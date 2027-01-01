@@ -1,3 +1,4 @@
+import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
 import type { MDXContent } from 'mdx/types'
 import { navItems, projects, type Project } from './data'
@@ -13,7 +14,7 @@ export function Navigation({ current, home = false }: { current: string; home?: 
   return <div className="site-nav"><nav>
     {navItems.map(({ id, label }) => (
       <a key={id} href={id === 'project' ? '/projects' : pathFor(id)}
-        onClick={home && id !== 'project' ? event => navigate(event, id) : undefined}
+        onClick={(home || id === 'contact') && id !== 'project' ? event => navigate(event, id) : undefined}
         aria-current={current === id ? 'location' : undefined}>{label}</a>
     ))}
   </nav></div>
@@ -60,6 +61,7 @@ export function ProjectsPage({ project }: { project?: Project }) {
     <Navigation current="project"/>
     <main className="portfolio" id="top">
       {project ? <CaseStudy project={project}/> : <><h1>All projects<span>.</span></h1><ProjectList/></>}
+      {project && <Contact loop />}
     </main>
     <Footer />
   </>
