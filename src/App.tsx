@@ -22,6 +22,7 @@ export default function App(){
  let frame=0,position=scrollY,base=0,margin=0,width=0,max=1
  let enter=0,exit=0,anchor=0,first=0,last=0
  let approach='',route=''
+ const contact=main.querySelector('.contact-cta')!
  const draw=()=>{
    frame=0
    position=Math.max(0,scrollY)
@@ -31,6 +32,8 @@ export default function App(){
    for(const section of sections){
      if(atBottom || section.getBoundingClientRect().top<=threshold) visible=section.id
    }
+   const bounds=contact.getBoundingClientRect()
+   contact.classList.toggle('in-view',bounds.top+Math.min(100,bounds.height*.65)<innerHeight && bounds.bottom>0)
    setCurrent(visible)
    const hash='#'+visible
    if(location.hash!==hash) history.replaceState(history.state,'',hash)
@@ -198,10 +201,17 @@ export default function App(){
      ? <a className="project" key={p.title} href={p.href} target="_blank" rel="noreferrer">{content}<ExternalArrow/></a>
      : <div className="project" key={p.title}>{content}</div>
  })}</section>
- <section id="contact"><h2>Let’s talk<span>.</span></h2><div className="actions contact-actions">
+ <section id="contact">
+ <div className="contact-cta">
+   <svg className="contact-circle" aria-hidden="true" viewBox="0 0 420 184" preserveAspectRatio="none">
+     <path pathLength="1" d="M310 17 C207 -3 25 0 11 60 S4 174 140 176 C329 184 422 178 412 92 S312 2 184 10"/>
+   </svg>
+   <h2>Let’s talk<span>.</span></h2><div className="actions contact-actions">
    <a href={'mailto:'+email}><ActionSticker icon="email"/>Email me <ExternalArrow/></a>
    <a className="linkedin" href="https://www.linkedin.com/in/jennie-chang1/"><ActionSticker icon="linkedin"/>LinkedIn <ExternalArrow/></a>
- </div></section>
+ </div>
+ </div>
+ </section>
  </main>
  <Footer />
  </>
