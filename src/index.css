@@ -89,7 +89,14 @@ header .rider.cruising .portrait{animation:none;transform:rotate(-7deg)}
 .sticker-space .portrait:not(.ready){visibility:hidden}
 
 .actions{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:18px}
-.actions a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 19px;border-radius:30px;border:1.5px solid currentColor;font-size:16px;font-weight:600;text-decoration:none;transition:background .18s,color .18s}
+.actions a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 19px;border:1.5px solid currentColor;font-size:16px;font-weight:600;text-decoration:none;transition:background .18s,color .18s}
+.actions a{
+  border-radius:25px 21px 26px 20px / 54% 47% 53% 46%;
+  box-shadow:0 1px 2px #432c1955,0 3px 7px #432c1940;
+}
+.actions a:nth-child(even){
+  border-radius:20px 26px 21px 25px / 46% 55% 45% 54%;
+}
 .work-actions a:first-child{background:#bd3826;border-color:#bd3826;color:#fff}
 .work-actions a.instagram:first-child{
   background:linear-gradient(115deg,#d65316,#c51b64 44%,#8037af 82%,#5354bf) border-box;
