@@ -93,14 +93,17 @@ header .rider.cruising .portrait{animation:none;transform:rotate(-7deg)}
   display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 19px;
   border:1.5px solid transparent;font-size:16px;font-weight:600;text-decoration:none;transition:color .18s;
   position:relative;isolation:isolate;
-  --cut:polygon(0 45%,5px 19%,17px 4%,36% 6%,66% 0,calc(100% - 14px) 5%,98% 26%,100% 60%,calc(100% - 9px) 89%,79% 100%,49% 95%,17px 99%,4px 78%);
+  --cut:polygon(
+    0 48%, 2px 31%, 6px 17%, 13px 6%, 21px 1%, 48% 2%, calc(100% - 22px) 0,
+    calc(100% - 14px) 4%, calc(100% - 7px) 14%, calc(100% - 2px) 30%, 100% 51%,
+    calc(100% - 2px) 68%, calc(100% - 6px) 82%, calc(100% - 13px) 94%, calc(100% - 21px) 99%,
+    56% 98%, 22px 100%, 14px 96%, 7px 86%, 2px 70%
+  );
   --edge:currentColor;
   --paper:#faf8f1 url("/paper.svg");
   filter:drop-shadow(0 1px 1px #432c1955) drop-shadow(0 3px 4px #432c1940);
 }
-.actions a:nth-child(even){
-  --cut:polygon(0 56%,3px 28%,13px 8%,31% 0,58% 5%,calc(100% - 17px) 1%,calc(100% - 4px) 21%,100% 47%,96% 79%,calc(100% - 16px) 98%,65% 94%,34% 100%,12px 91%);
-}
+.actions a:nth-child(even)::before,.actions a:nth-child(even)::after{transform:scaleX(-1)}
 /* Keep the cut edges behind the label and the full hit area intact. */
 .actions a::before,.actions a::after{
   content:"";position:absolute;z-index:-1;clip-path:var(--cut);transition:background-color .18s;
