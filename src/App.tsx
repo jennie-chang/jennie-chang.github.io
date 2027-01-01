@@ -1,21 +1,15 @@
-import { Contact } from './components/Contact'
+import { PageLayout } from './components/PageLayout'
 import { LogoSticker } from './components/LogoSticker'
 import { Metric } from './components/Metric'
 import { ExternalArrow, ActionSticker } from './components/Icons'
 import { Journey } from "./components/Journey"
-import { Footer } from './components/Footer'
-import { Thread, Portrait } from './components/Thread'
-import { useState } from 'react'
-import { Navigation, ProjectList } from './Projects'
+import { Portrait } from './components/Thread'
+import { ProjectList } from './Projects'
 import { work } from './data'
 
 
 export default function App(){
- const [current,setCurrent]=useState('about')
- return <>
- <Navigation current={current} home />
- <main id="about">
- <Thread setCurrent={setCurrent} />
+ return <PageLayout home>
  <header>
  <Portrait />
  <h1>Hi, I’m Jennie<span>.</span></h1>
@@ -58,8 +52,5 @@ export default function App(){
    <ProjectList featured />
    <a className="see-more" href="/projects">See more →</a>
  </section>
- <Contact />
- </main>
- <Footer />
- </>
+ </PageLayout>
 }

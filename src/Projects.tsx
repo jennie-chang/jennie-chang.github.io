@@ -1,26 +1,12 @@
-import { useState } from 'react'
-import { Thread } from './components/Thread'
-import { Contact } from './components/Contact'
-import { Footer } from './components/Footer'
+import { PageLayout } from './components/PageLayout'
 import type { MDXContent } from 'mdx/types'
-import { navItems, projects, type Project } from './data'
-import { navigate, pathFor } from './scroll'
+import { projects, type Project } from './data'
 import { Metric } from './components/Metric'
 import { ExternalArrow } from './components/Icons'
 import { Comparison } from './Story'
 import './projects.css'
 
 const articles = import.meta.glob<MDXContent>('./project/*/index.mdx', { eager: true, import: 'default' })
-
-export function Navigation({ current, home = false }: { current: string; home?: boolean }) {
-  return <div className="site-nav"><nav>
-    {navItems.map(({ id, label }) => (
-      <a key={id} href={id === 'project' ? '/projects' : pathFor(id)}
-        onClick={(home || id === 'contact') && id !== 'project' ? event => navigate(event, id) : undefined}
-        aria-current={current === id ? 'location' : undefined}>{label}</a>
-    ))}
-  </nav></div>
-}
 
 export function ProjectList({ featured = false }) {
   return (featured ? projects.slice(0, 3) : projects).map(p => (
@@ -64,14 +50,7 @@ function CaseStudy({ project }: { project: Project }) {
 }
 
 export function ProjectsPage({ project }: { project?: Project }) {
-  const [current,setCurrent]=useState('project')
-  return <>
-    <Navigation current={current}/>
-    <main className="portfolio" id="top">
-      <Thread catalogue setCurrent={setCurrent}/>
-      {project ? <CaseStudy project={project}/> : <><h1>All projects<span>.</span></h1><ProjectList/></>}
-      <Contact />
-    </main>
-    <Footer />
-  </>
+  return <PageLayout>
+    {project ? <CaseStudy project={project}/> : <><h1>All projects<span>.</span></h1><ProjectList/></>}
+  </PageLayout>
 }
