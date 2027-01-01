@@ -4,6 +4,7 @@ import { ExternalArrow, ActionSticker } from './components/Icons'
 import { Journey } from "./components/Journey"
 import { Footer } from './components/Footer'
 import { useLayoutEffect, useState } from 'react'
+import { navigate, pathFor } from './scroll'
 import { work, projectGroups, email, navItems } from './data'
 
 
@@ -34,8 +35,6 @@ export default function App(){
      if(atBottom || section.getBoundingClientRect().top<=threshold) visible=section.id
    }
    setCurrent(visible)
-   const hash='#'+visible
-   if(location.hash!==hash) history.replaceState(history.state,'',hash)
    const cruising=exit>enter && position>=enter && position<=exit
    const pinned=cruising && !reduced.matches
    sticker.classList.toggle('cruising',pinned)
@@ -146,7 +145,11 @@ export default function App(){
  observer.observe(main)
  observer.observe(footer)
  observer.observe(contact)
- sections.find(section=>section.id===location.hash.slice(1))?.scrollIntoView({behavior:'instant'})
+ const target=location.hash.slice(1) || location.pathname.split('/')[1]
+ if(target) {
+   history.replaceState(history.state,'','/'+location.search)
+   sections.find(section=>section.id===target)?.scrollIntoView({behavior:'instant'})
+ }
  layout()
  const photo=sticker.querySelector('img')!
  let active=true
@@ -160,7 +163,7 @@ export default function App(){
  return ()=>{active=false;cancelAnimationFrame(frame);frame=0;observer.disconnect();removeEventListener("scroll",schedule);removeEventListener("resize",layout)}
  },[])
  return <>
- <div className="site-nav"><nav>{navItems.map(n=><a key={n.id} href={'#'+n.id} aria-current={current===n.id?'location':undefined}>{n.label}</a>)}</nav></div>
+ <div className="site-nav"><nav>{navItems.map(n=><a key={n.id} href={pathFor(n.id)} onClick={event=>navigate(event,n.id)} aria-current={current===n.id?'location':undefined}>{n.label}</a>)}</nav></div>
  <main id="about">
  <svg className="thread" aria-hidden="true">
    <defs>

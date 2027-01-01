@@ -6,7 +6,7 @@ import './index.css'
 import { NotFound } from './components/NotFound'
 
 const path = location.pathname.replace(/(?:\/index\.html|\/)$/, '') || '/'
-const known = path === '/'
+const known = ['/', '/work', '/project', '/contact'].includes(path)
 if (!known) document.title = '404 — Jennie Chang'
 
 createRoot(document.getElementById('root')!).render(
